@@ -140,17 +140,18 @@ Ostalo provjerite u CISA-inom katalogu ranjivosti koje se iskorištavaju. Od 1. 
 
 ### Gdje prijaviti
 
-Kontakti su preuzeti sa navedenih stranica 28.12.2026. Ako je neko u opasnosti ili je krivično djelo u toku, prvo zovite policiju. Za ostale države pogledajte [spisak u engleskoj verziji](GUIDE.en.md#where-to-report): sve članice EU, Sjeverna Makedonija, Švicarska, Turska i druge.
+Kontakti su preuzeti sa navedenih stranica 28.12.2026. Ako je neko u opasnosti ili je krivično djelo u toku, prvo zovite policiju. Za ostale države pogledajte [spisak u engleskoj verziji](GUIDE.en.md#where-to-report): sve članice EU, Švicarska, Turska i druge.
 
 | Država | Kontakt | Izvor |
 |---|---|---|
-| Crna Gora | kontakt@cirt.me, +382 20 247 863 | [CIRT.ME][me] |
-| Hrvatska | incident@cert.hr za građane i privatne firme. Državna tijela i lokalna uprava prijavljuju [NCSC-HR-u](https://ncsc.hr/hr/prijava-incidenta) | [Nacionalni CERT][hr] |
-| Slovenija | cert@cert.si, +386 1 479 88 00 | [SI-CERT][si] |
-| Srbija | info@cert.rs ili obrazac na www.cert.rs | [Nacionalni CERT][rs] |
-| Kosovo | reports@kos-cert.org ili obrazac na istoj stranici | [KOS-CERT][kos] |
 | Albanija | soc@aksk.gov.al, +355 4 222 1039 | [AKSK][al] |
 | Bosna i Hercegovina | Nadležna policijska tijela, jedinice za visokotehnološki kriminal ili CERT Republike Srpske | |
+| Crna Gora | kontakt@cirt.me, +382 20 247 863 | [CIRT.ME][me] |
+| Hrvatska | incident@cert.hr za građane i privatne firme. Državna tijela i lokalna uprava prijavljuju [NCSC-HR-u](https://ncsc.hr/hr/prijava-incidenta) | [Nacionalni CERT][hr] |
+| Kosovo | reports@kos-cert.org ili obrazac na istoj stranici | [KOS-CERT][kos] |
+| Sjeverna Makedonija | [obrazac](https://mkd-cirt.mk/onlajn-prijava), soc@mkd-cirt.mk ako obrazac ne radi, +389 2 3091 232 | [MKD-CIRT][mk] |
+| Slovenija | cert@cert.si, +386 1 479 88 00 | [SI-CERT][si] |
+| Srbija | info@cert.rs ili obrazac na www.cert.rs | [Nacionalni CERT][rs] |
 
 Ako vaša organizacija ima zakonsku obavezu prijave, provjerite rok i nadležni organ.
 
@@ -230,6 +231,7 @@ Tekst vodiča je pod licencom [CC BY-NC 4.0](https://creativecommons.org/license
 [cnw]: https://github.com/enisaeu/CNW/blob/main/advisories/2026/CNW-2026-08_AI-frameworks.md
 [si]: https://www.cert.si/en/incident-reporting/
 [kos]: https://kos-cert.org/kontakt
+[mk]: https://mkd-cirt.mk/en/
 [al]: https://aksk.gov.al/raporto-2/
 [pan]: https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/policy/use-an-external-dynamic-list-in-policy/formatting-guidelines-for-an-external-dynamic-list/ip-address-list
 [forti]: https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/891236

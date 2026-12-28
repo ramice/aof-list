@@ -162,14 +162,12 @@ Contacts taken from the linked pages on 28 December 2026. If someone is in dange
 | Iceland | cert@cert.is or the online form (electronic ID) | [CERT-IS](https://island.is/en/report-security-incidents-to-cert-is) |
 | Ireland | certreport@ncsc.gov.ie | [NCSC Ireland](https://www.ncsc.gov.ie/incidentreporting/) |
 | Italy | info@csirt.gov.it | [CSIRT Italia, TF-CSIRT directory](https://tf-csirt.org/trusted-introducer/directory/teams/csirt-it/) |
-| Kosovo | reports@kos-cert.org or the form on the same page | [KOS-CERT](https://kos-cert.org/kontakt) |
 | Latvia | cert@cert.lv, 24/7 +371 67085888 | [CERT.LV](https://cert.lv/uploads/par-mums/RFC_2350_CERT-LV_21072025.pdf) |
 | Lithuania | [form](https://www.nksc.lt/pranesti.html), phone 1843 | [NKSC](https://www.nksc.lt/kontaktai.html) |
 | Luxembourg | info@circl.lu, +352 247 88444 | [CIRCL](https://www.circl.lu/report/) |
 | Malta | csirtmalta@gov.mt, +356 2568 9830, emergency +356 9993 8085 | [CSIRTMalta, Trusted Introducer directory](https://www.trusted-introducer.org/directory/teams/csirtmalta-mt.html) |
 | Montenegro | kontakt@cirt.me, +382 20 247 863 | [CIRT.ME, Trusted Introducer directory](https://www.trusted-introducer.org/directory/teams/cirtme.html) |
 | Netherlands | [incident report page](https://www.ncsc.nl/cyberincidenten-melden-bij-het-ncsc), 24/7 | [NCSC-NL](https://www.ncsc.nl/contact) |
-| North Macedonia | [form](https://mkd-cirt.mk/onlajn-prijava), soc@mkd-cirt.mk if the form fails, +389 2 3091 232 | [MKD-CIRT](https://mkd-cirt.mk/en/) |
 | Norway | incidents@cert.no, 24/7 02497 or +47 23 31 07 50 | [NSM](https://nsm.no/fagomrader/digital-sikkerhet/nasjonalt-cybersikkerhetssenter/kontakt-ncsc/) |
 | Poland | [form](https://incydent.cert.pl/#!/lang=en) | [CERT Polska](https://cert.pl/en/cvd/) |
 | Portugal | cert@cert.pt, +351 210 497 399, after hours +351 910 599 284 | [CERT.PT](https://www.cncs.gov.pt/pt/certpt/rfc-2350) |
