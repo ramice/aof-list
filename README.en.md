@@ -19,7 +19,7 @@ With the list you can:
 - get a warning when a computer on your network connects to one of them
 - block them at the firewall before they reach your servers
 
-[How to load it on Palo Alto, FortiGate, pfSense, OPNsense, Linux and in a SIEM](GUIDE.en.md#the-aof-list-where-it-all-started). The list does not replace patches, MFA and closed admin panels, so also see [what to do today](GUIDE.en.md#today) or, if you are in a hurry, [what fits into 15 minutes](GUIDE.en.md#if-you-only-have-15-minutes).
+[How to load it on Palo Alto, FortiGate, pfSense, OPNsense, Linux and in a SIEM](GUIDE.en.md#the-aof-list-where-it-all-started). The list does not replace patches, MFA and closed admin panels, so also see [what to do today](GUIDE.en.md#today).
 
 ## About the list
 

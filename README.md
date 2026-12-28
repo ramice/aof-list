@@ -19,7 +19,7 @@ Uz listu možete:
 - dobiti upozorenje kad se računar iz vaše mreže spoji na neku od njih
 - blokirati ih na firewallu prije nego što dođu do vaših servera
 
-[Kako je uvesti na Palo Altu, FortiGateu, pfSenseu, OPNsenseu, Linuxu i u SIEM-u](VODIC.md#aof-lista-od-nje-je-sve-krenulo). Lista ne zamjenjuje zakrpe, MFA i zatvorene admin panele, pa pogledajte i [šta uraditi danas](VODIC.md#danas) ili, ako žurite, [šta stane u 15 minuta](VODIC.md#ako-imate-samo-15-minuta).
+[Kako je uvesti na Palo Altu, FortiGateu, pfSenseu, OPNsenseu, Linuxu i u SIEM-u](VODIC.md#aof-lista-od-nje-je-sve-krenulo). Lista ne zamjenjuje zakrpe, MFA i zatvorene admin panele, pa pogledajte i [šta uraditi danas](VODIC.md#danas).
 
 ## O listi
 

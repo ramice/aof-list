@@ -6,14 +6,6 @@
 
 As of 28 December 2026. This guide is for small and mid-sized teams defending a network over the holidays and in January. The recommendations come from agencies and researchers, and each one links to its source. The selection and order are mine.
 
-## If you only have 15 minutes
-
-1. **Close admin panels to the internet.** Firewall, VPN, hypervisor, backup and cloud: turn off public access or limit it to your own IP addresses. ([CERT-EU][certeu], [FBI][fbi])
-2. **Check whether you run IIS or Exchange** and whether the December patches and the temporary protection are in place. If not, that is your next job, and the steps are [here](#check-these-two-systems-first). ([Qualys][qualys], [Microsoft][exchange])
-3. **Name one person who is on call** and authorize them to isolate or shut down a system without waiting. ([CERT-EU][certeu])
-
-If you have time left, compare your web server log with the [AOF list](#the-aof-list-where-it-all-started). The choice of these three steps is mine, and the full list is under [Today](#today).
-
 ## What is happening
 
 AOF tools (agentic offensive frameworks) such as ARTEX, CyberStrikeAI, PentAGI and Cairn carry out most steps of a penetration test on their own. Attackers use them too. Microsoft says ARTEX brings no new techniques, but can get from reconnaissance to privileged access in a matter of minutes ([Microsoft][ms]). Unit 42 investigated 25 operations run with Cairn against at least 19 organizations. In 10 of them the attackers gained access or pulled data, mostly through familiar weaknesses ([Help Net Security][helpnet]).

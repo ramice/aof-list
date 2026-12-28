@@ -6,14 +6,6 @@
 
 Stanje na dan 28.12.2026. Vodič je za male i srednje timove koji brane mrežu preko praznika i u januaru. Preporuke su iz objava agencija i istraživača, a izvor stoji uz svaku. Izbor i redoslijed su moji.
 
-## Ako imate samo 15 minuta
-
-1. **Zatvorite admin panele prema internetu.** Firewall, VPN, hypervisor, backup i cloud: ugasite javni pristup ili ga ograničite na svoje IP adrese. ([CERT-EU][certeu], [FBI][fbi])
-2. **Provjerite imate li IIS ili Exchange** i da li su decembarske zakrpe i privremena zaštita na njima. Ako nisu, to je sljedeći posao, a koraci su [ovdje](#prvo-provjerite-ova-dva-sistema). ([Qualys][qualys], [Microsoft][exchange])
-3. **Odredite jednu osobu koja je dežurna** i dajte joj ovlaštenje da izoluje ili ugasi sistem bez čekanja. ([CERT-EU][certeu])
-
-Ako vam ostane vremena, uporedite log web servera s [AOF listom](#aof-lista-od-nje-je-sve-krenulo). Izbor ova tri koraka je moj, a puni spisak je pod [Danas](#danas).
-
 ## Šta se dešava
 
 AOF alati (agentic offensive frameworks), kao što su ARTEX, CyberStrikeAI, PentAGI i Cairn, sami izvode većinu koraka penetracijskog testa. Koriste ih i napadači. Microsoft navodi da ARTEX ne donosi nove tehnike, ali da od izviđanja do privilegovanog pristupa može doći za nekoliko minuta ([Microsoft][ms]). Unit 42 je istražio 25 operacija alatom Cairn protiv najmanje 19 organizacija. U 10 organizacija napadači su dobili pristup ili izvukli podatke, uglavnom preko poznatih slabosti ([Help Net Security][helpnet]).
