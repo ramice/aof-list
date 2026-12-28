@@ -1,10 +1,31 @@
-<p align="center"><img src="assets/banner-en.svg" alt="AOF lista: exposed offensive AI tools" width="100%"></p>
+<p align="center"><img src="assets/banner-en.svg" alt="AOF List and AI New Year Apocalypse Cyber Guide" width="100%"></p>
+
+# AOF List & AI New Year Apocalypse Cyber Guide
 
 <p align="center"><a href="README.md">Bosanski</a> | <b>English</b></p>
 
-<p align="center">Valid until <b>10 January 2027</b> &nbsp;|&nbsp; <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/eramic">LinkedIn</a></p>
+<h3 align="center"><a href="GUIDE.en.md">Open the cyber guide</a> &nbsp;|&nbsp; <a href="lista/aof-lista.txt">Open the AOF list</a></h3>
 
-A free IP list for people who defend a network and have no paid threat intelligence feed. Most entries are servers with an exposed AI tool for automated penetration testing, such as ARTEX, CyberStrikeAI, PentAGI or Cairn. A smaller part are addresses that the FBI or Wiz linked to real attacks.
+<p align="center">List valid until <b>10 January 2027</b> &nbsp;|&nbsp; <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/eramic">LinkedIn</a></p>
+
+Two things for people who defend a network and have no paid threat intelligence feed:
+
+- **[AOF list](lista/aof-lista.txt):** 11,445 IP addresses linked to offensive AI tools, from six sources, in one file for your firewall. Free and with no registration.
+- **[Cyber guide](GUIDE.en.md):** what to do today, this week and in January, based on recommendations from the FBI, CERT-EU, Microsoft, Google and others, each with a link to its source.
+
+With the list you can:
+
+- check old logs and see whether any of these addresses have already visited you
+- get a warning when a computer on your network connects to one of them
+- block them at the firewall before they reach your servers
+
+[How to load it on Palo Alto, FortiGate, pfSense, OPNsense, Linux and in a SIEM](GUIDE.en.md#the-aof-list-where-it-all-started). The list does not replace patches, MFA and closed admin panels, so also see [what to do today](GUIDE.en.md#today).
+
+## About the list
+
+Most entries are servers with an exposed AI tool for automated penetration testing, such as ARTEX, CyberStrikeAI, PentAGI or Cairn. A smaller part are addresses that published reports, for example from the FBI and Wiz, link to real attacks.
+
+**Refreshed on 28 December 2026:** 716 addresses added and 228 removed since the 27 December version. Two new sources are included.
 
 > [!NOTE]
 > This is my personal project. I run it in my own name and it does not represent the views of my employer, clients or any organization. Contact: [LinkedIn](https://www.linkedin.com/in/eramic)
@@ -12,7 +33,7 @@ A free IP list for people who defend a network and have no paid threat intellige
 > [!WARNING]
 > An address on this list is not proof of an attack. Authorized testers, researchers and students use these tools too. Start with logging only, and block later.
 
-## Quick start
+## Quick start with the list
 
 1. Check that the list does not contain your own addresses or those of your partners, the services you use or your pentesters.
 2. Load [`lista/aof-lista.txt`](lista/aof-lista.txt) into your firewall and only log matches for a few days.
@@ -32,26 +53,34 @@ iptables -I OUTPUT -m set --match-set aof dst -j LOG --log-prefix "AOF-out "
 
 | File | Contents |
 |---|---|
-| [`lista/aof-lista.txt`](lista/aof-lista.txt) | 10,957 addresses, one per line, for firewalls |
-| [`lista/aof-lista.csv`](lista/aof-lista.csv) | the same addresses with source and date, plus 1,274 less reliable ones marked `provjeri` |
-| [`lista/opsezi-provjeriti.txt`](lista/opsezi-provjeriti.txt) | 25 whole /24 ranges, kept apart because they can include unrelated servers |
+| [`GUIDE.en.md`](GUIDE.en.md) | the guide with recommendations and sources, [Bosnian version](VODIC.md) |
+| [`lista/aof-lista.txt`](lista/aof-lista.txt) | 11,445 addresses, one per line, for firewalls |
+| [`lista/aof-lista.csv`](lista/aof-lista.csv) | the same addresses with source and date, plus 2,067 less reliable ones marked `provjeri` |
+| [`lista/opsezi-provjeriti.txt`](lista/opsezi-provjeriti.txt) | 26 whole /24 ranges, kept apart because they can include unrelated servers |
+| [`licence/`](licence) | MIT licenses for Cipher Cortex and ThreatDefence |
 
 The CSV is in Bosnian: `izvori` = sources, `vidjena_u_napadu` = seen in an attack (`da` = yes, `nepoznato` = unknown), `zadnji_podatak` = date of the latest data, `preporuka` = recommendation (`blokiraj` = block, `provjeri` = check first), `vlastita pretraga` = my own search.
 
-## Sources
+## Sources of the list
+
+Sources of the recommendations are listed [in the guide](GUIDE.en.md#sources).
 
 The data was collected using public sources. I merged, filtered and shortened it.
 
 | Source | Addresses | Data as of | License |
 |---|---:|---|---|
-| [offensive.agency](https://www.offensive.agency), data by ONYPHE, via a [daily mirror](https://github.com/jonathanhsong/AOF_IOCs) | 5,946 | 26 Dec 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [offensive.agency](https://www.offensive.agency), data by ONYPHE, via a [daily mirror](https://github.com/jonathanhsong/AOF_IOCs) | 6,327 | 27 Dec 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Defensive Networks ARTEX IOC Feed](https://github.com/Defensive-Networks/ARTEX_IOC_FEED) | 3,915 | 22 Dec 2026 | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
-| My own search of public sources | 3,822 | 27 Dec 2026 | |
+| [Cipher Cortex, artex-iocs](https://github.com/CipherCortex/artex-iocs) | 2,657 | 28 Dec 2026 | [MIT](licence/CipherCortex-MIT.txt) |
+| [ThreatDefence, agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) | 219 | 25 Dec 2026 | [MIT](licence/ThreatDefence-MIT.txt) |
+| My own search of public sources | 3,789 | 27 Dec 2026 | |
 | [FBI IC3, PSA](https://www.ic3.gov/PSA/2026/PSA261205) | 102 | 5 Dec 2026 | not stated |
 
-2,568 addresses appear in more than one source, so the sum is higher than the total. For 161 addresses there is public information that they were seen in an attack, according to the FBI or [Wiz Research](https://github.com/wiz-sec-public/wiz-research-iocs). The sources have not approved or endorsed this list.
+4,813 addresses appear in more than one source, so the sum is higher than the total. For 442 addresses there is public information that they were seen in an attack, according to published reports, for example from the FBI and [Wiz Research](https://github.com/wiz-sec-public/wiz-research-iocs). The sources have not approved or endorsed this list.
 
 **Left out:** addresses tagged as honeypots, CDN and shared addresses that were recognized, victim servers, and addresses that need a manual check, such as educational and government institutions.
+
+**Other lists:** [Vision](https://aof.vision.security/) publishes its own list of AOF addresses, but requires signing in with a work email. Its data is not included here.
 
 ## Limitations
 
@@ -60,8 +89,11 @@ The data was collected using public sources. I merged, filtered and shortened it
 - The FBI asks that its addresses be vetted before blocking. offensive.agency describes its data as a lead to check, not as sufficient grounds for a block.
 - There are false positives, and the list is incomplete. Renamed versions and panels that are not exposed to the internet are not covered.
 - The list does not replace patching, multi-factor authentication, backups or network monitoring.
-- Use it at your own risk. I provide it without any warranty and I am not liable for damage or downtime caused by its use.
+- Use it at your own risk. I provide it without any warranty and, to the extent permitted by law, I am not liable for damage or downtime caused by its use.
+- An address on the list is not an accusation against its owner, provider or user.
 - Do not use it for scanning, accessing other people's systems or attacks. Unauthorized access is a crime in most countries.
+
+Other notes, including personal data and trademarks, are [in the guide](GUIDE.en.md#legal-notes-and-limitations).
 
 ## License
 

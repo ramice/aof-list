@@ -1,10 +1,31 @@
-<p align="center"><img src="assets/banner-bs.svg" alt="AOF lista: izloženi AI alati za ofanzivno testiranje" width="100%"></p>
+<p align="center"><img src="assets/banner-bs.svg" alt="AOF List i AI New Year Apocalypse Cyber Guide" width="100%"></p>
+
+# AOF List & AI New Year Apocalypse Cyber Guide
 
 <p align="center"><b>Bosanski</b> | <a href="README.en.md">English</a></p>
 
-<p align="center">Vrijedi do <b>10.1.2027.</b> &nbsp;|&nbsp; <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/eramic">LinkedIn</a></p>
+<h3 align="center"><a href="VODIC.md">Otvori cyber vodič</a> &nbsp;|&nbsp; <a href="lista/aof-lista.txt">Otvori AOF listu</a></h3>
 
-Besplatna lista IP adresa za one koji brane mrežu, a nemaju plaćen izvor podataka o prijetnjama. Većina su serveri na kojima je izložen neki AI alat za automatizovano penetracijsko testiranje, npr. ARTEX, CyberStrikeAI, PentAGI ili Cairn. Manji dio su adrese koje su FBI ili Wiz povezali sa stvarnim napadima.
+<p align="center">Lista vrijedi do <b>10.1.2027.</b> &nbsp;|&nbsp; <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/eramic">LinkedIn</a></p>
+
+Ovdje su dvije stvari za one koji brane mrežu, a nemaju plaćen izvor podataka o prijetnjama:
+
+- **[AOF lista](lista/aof-lista.txt):** 11.445 IP adresa povezanih s ofanzivnim AI alatima, iz šest izvora, u jednom fajlu za vaš firewall. Besplatno i bez registracije.
+- **[Cyber vodič](VODIC.md):** šta uraditi danas, ove sedmice i u januaru, prema preporukama FBI-ja, CERT-EU-a, Microsofta, Googlea i drugih, sa linkom na izvor uz svaku.
+
+Uz listu možete:
+
+- provjeriti stare logove i vidjeti da li vas je neka od ovih adresa već posjetila
+- dobiti upozorenje kad se računar iz vaše mreže spoji na neku od njih
+- blokirati ih na firewallu prije nego što dođu do vaših servera
+
+[Kako je uvesti na Palo Altu, FortiGateu, pfSenseu, OPNsenseu, Linuxu i u SIEM-u](VODIC.md#aof-lista-od-nje-je-sve-krenulo). Lista ne zamjenjuje zakrpe, MFA i zatvorene admin panele, pa pogledajte i [šta uraditi danas](VODIC.md#danas).
+
+## O listi
+
+Većina adresa su serveri na kojima je izložen neki AI alat za automatizovano penetracijsko testiranje, npr. ARTEX, CyberStrikeAI, PentAGI ili Cairn. Manji dio su adrese koje objavljeni izvještaji, npr. FBI-ja i Wiza, povezuju sa stvarnim napadima.
+
+**Osvježeno 28.12.2026:** dodano je 716 adresa, a uklonjeno 228 u odnosu na verziju od 27.12. Uključena su i dva nova izvora.
 
 > [!NOTE]
 > Ovo je moj privatni projekat. Radim ga u svoje ime i ne predstavlja stavove mog poslodavca, klijenata ni bilo koje organizacije. Kontakt: [LinkedIn](https://www.linkedin.com/in/eramic)
@@ -12,7 +33,7 @@ Besplatna lista IP adresa za one koji brane mrežu, a nemaju plaćen izvor podat
 > [!WARNING]
 > Adresa na listi nije dokaz napada. Ove alate koriste i ovlašteni testeri, istraživači i studenti. Prvo uključite samo logovanje, pa tek onda blokadu.
 
-## Brzi početak
+## Brzi početak s listom
 
 1. Provjerite da na listi nisu vaše adrese, adrese partnera, usluga koje koristite ili vaših pentestera.
 2. Učitajte [`lista/aof-lista.txt`](lista/aof-lista.txt) u firewall i nekoliko dana samo logujte.
@@ -32,24 +53,32 @@ iptables -I OUTPUT -m set --match-set aof dst -j LOG --log-prefix "AOF-out "
 
 | Fajl | Sadržaj |
 |---|---|
-| [`lista/aof-lista.txt`](lista/aof-lista.txt) | 10.957 adresa, jedna po redu, za firewall |
-| [`lista/aof-lista.csv`](lista/aof-lista.csv) | iste adrese sa izvorom i datumom, plus 1.274 manje pouzdane sa preporukom `provjeri` |
-| [`lista/opsezi-provjeriti.txt`](lista/opsezi-provjeriti.txt) | 25 cijelih /24 opsega, odvojeno jer mogu zahvatiti tuđe servere |
+| [`VODIC.md`](VODIC.md) | vodič sa preporukama i izvorima, [engleska verzija](GUIDE.en.md) |
+| [`lista/aof-lista.txt`](lista/aof-lista.txt) | 11.445 adresa, jedna po redu, za firewall |
+| [`lista/aof-lista.csv`](lista/aof-lista.csv) | iste adrese sa izvorom i datumom, plus 2.067 manje pouzdane sa preporukom `provjeri` |
+| [`lista/opsezi-provjeriti.txt`](lista/opsezi-provjeriti.txt) | 26 cijelih /24 opsega, odvojeno jer mogu zahvatiti tuđe servere |
+| [`licence/`](licence) | MIT licence za Cipher Cortex i ThreatDefence |
 
-## Izvori
+## Izvori liste
+
+Izvori preporuka su navedeni [u vodiču](VODIC.md#izvori).
 
 Podaci su prikupljeni korištenjem javnih izvora. Spojio sam ih, filtrirao i skratio.
 
 | Izvor | Adresa | Podaci od | Licenca |
 |---|---:|---|---|
-| [offensive.agency](https://www.offensive.agency), data by ONYPHE, preko [dnevne kopije](https://github.com/jonathanhsong/AOF_IOCs) | 5.946 | 26.12.2026. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [offensive.agency](https://www.offensive.agency), data by ONYPHE, preko [dnevne kopije](https://github.com/jonathanhsong/AOF_IOCs) | 6.327 | 27.12.2026. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Defensive Networks ARTEX IOC Feed](https://github.com/Defensive-Networks/ARTEX_IOC_FEED) | 3.915 | 22.12.2026. | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
-| Vlastita pretraga javnih izvora | 3.822 | 27.12.2026. | |
+| [Cipher Cortex, artex-iocs](https://github.com/CipherCortex/artex-iocs) | 2.657 | 28.12.2026. | [MIT](licence/CipherCortex-MIT.txt) |
+| [ThreatDefence, agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) | 219 | 25.12.2026. | [MIT](licence/ThreatDefence-MIT.txt) |
+| Vlastita pretraga javnih izvora | 3.789 | 27.12.2026. | |
 | [FBI IC3, PSA](https://www.ic3.gov/PSA/2026/PSA261205) | 102 | 5.12.2026. | nije navedena |
 
-U više izvora je 2.568 adresa, pa je zbir veći od ukupnog broja. Za 161 adresu postoji javna informacija da je viđena u napadu, prema FBI-ju ili [Wiz Researchu](https://github.com/wiz-sec-public/wiz-research-iocs). Izvori nisu odobrili ovu listu niti stoje iza nje.
+U više izvora su 4.813 adrese, pa je zbir veći od ukupnog broja. Za 442 adrese postoji javna informacija da su viđene u napadu, prema objavljenim izvještajima, npr. FBI-ja i [Wiz Researcha](https://github.com/wiz-sec-public/wiz-research-iocs). Izvori nisu odobrili ovu listu niti stoje iza nje.
 
 **Izostavljeno:** adrese označene kao honeypot, CDN i dijeljene adrese koje su prepoznate, serveri žrtava i adrese koje traže ručnu provjeru, npr. obrazovne i državne ustanove.
+
+**Druge liste:** [Vision](https://aof.vision.security/) objavljuje svoju listu AOF adresa, ali traži prijavu poslovnim mailom. Njihovi podaci nisu uključeni ovdje.
 
 ## Ograničenja
 
@@ -58,8 +87,11 @@ U više izvora je 2.568 adresa, pa je zbir veći od ukupnog broja. Za 161 adresu
 - FBI za svoje adrese traži da se provjere prije blokade. offensive.agency svoje podatke opisuje kao trag za provjeru, a ne kao dovoljan razlog za blokadu.
 - Ima lažnih pogodaka, a lista je nepotpuna. Preimenovane verzije i paneli koji nisu izloženi internetu nisu uhvaćeni.
 - Lista ne zamjenjuje ažuriranje sistema, višefaktorsku prijavu, rezervne kopije ni nadzor mreže.
-- Koristite je na vlastitu odgovornost. Dajem je bez ikakve garancije i ne odgovaram za štetu ili prekid rada zbog njene upotrebe.
+- Koristite je na vlastitu odgovornost. Dajem je bez ikakve garancije i, u mjeri u kojoj to zakon dozvoljava, ne odgovaram za štetu ili prekid rada zbog njene upotrebe.
+- Adresa na listi nije optužba protiv njenog vlasnika, provajdera ili korisnika.
 - Ne koristite je za skeniranje, pristup tuđim sistemima ili napade. Pristup bez dozvole je u većini zemalja krivično djelo.
+
+Ostale napomene, uključujući lične podatke i zaštitne znakove, su [u vodiču](VODIC.md#pravne-napomene-i-ograničenja).
 
 ## Licenca
 

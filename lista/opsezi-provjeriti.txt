@@ -1,4 +1,4 @@
-# Cijeli /24 opsezi sa mnogo ARTEX panela (izvor: Defensive Networks, CC BY-NC 4.0).
+# Cijeli /24 opsezi sa mnogo ARTEX panela (izvori: Defensive Networks, CC BY-NC 4.0, i ThreatDefence, MIT).
 # Mogu zahvatiti tudje servere. Provjeri prije blokade.
 23.153.36.0/24
 23.225.199.0/24
@@ -16,6 +16,7 @@
 38.45.125.0/24
 45.197.4.0/24
 82.158.192.0/24
+92.255.57.0/24
 103.48.132.0/24
 107.149.90.0/24
 154.9.244.0/24
