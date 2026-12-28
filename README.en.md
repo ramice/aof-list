@@ -19,13 +19,13 @@ With the list you can:
 - get a warning when a computer on your network connects to one of them
 - block them at the firewall before they reach your servers
 
-[How to load it on Palo Alto, FortiGate, pfSense, OPNsense, Linux and in a SIEM](GUIDE.en.md#the-aof-list-where-it-all-started). The list does not replace patches, MFA and closed admin panels, so also see [what to do today](GUIDE.en.md#today).
+[How to load it on Palo Alto, FortiGate, pfSense, OPNsense, Linux and in a SIEM](GUIDE.en.md#the-aof-list-where-it-all-started). The list does not replace patches, MFA and closed admin panels, so also see [what to do today](GUIDE.en.md#today) or, if you are in a hurry, [what fits into 15 minutes](GUIDE.en.md#if-you-only-have-15-minutes).
 
 ## About the list
 
 Most entries are servers with an exposed AI tool for automated penetration testing, such as ARTEX, CyberStrikeAI, PentAGI or Cairn. A smaller part are addresses that published reports, for example from the FBI and Wiz, link to real attacks.
 
-**Refreshed on 28 December 2026:** 716 addresses added and 228 removed since the 27 December version. Two new sources are included.
+**Refreshed on 28 December 2026:** 716 addresses added and 228 removed since the 27 December version. Two new sources are included. [Change history](IZMJENE.md#change-history)
 
 > [!NOTE]
 > This is my personal project. I run it in my own name and it does not represent the views of my employer, clients or any organization. Contact: [LinkedIn](https://www.linkedin.com/in/eramic)
@@ -36,7 +36,7 @@ Most entries are servers with an exposed AI tool for automated penetration testi
 ## Quick start with the list
 
 1. Check that the list does not contain your own addresses or those of your partners, the services you use or your pentesters.
-2. Load [`lista/aof-lista.txt`](lista/aof-lista.txt) into your firewall and only log matches for a few days.
+2. Load [`lista/aof-lista-cista.txt`](lista/aof-lista-cista.txt) into your firewall and only log matches for a few days.
 3. Then block in both directions and keep logging on. If a computer on your network tries to reach a listed address, investigate it.
 4. Remove the rules when the list expires, or load a newer one.
 
@@ -54,9 +54,11 @@ iptables -I OUTPUT -m set --match-set aof dst -j LOG --log-prefix "AOF-out "
 | File | Contents |
 |---|---|
 | [`GUIDE.en.md`](GUIDE.en.md) | the guide with recommendations and sources, [Bosnian version](VODIC.md) |
-| [`lista/aof-lista.txt`](lista/aof-lista.txt) | 11,445 addresses, one per line, for firewalls |
+| [`lista/aof-lista.txt`](lista/aof-lista.txt) | 11,445 addresses, one per line, with the date, expiry and sources at the top |
+| [`lista/aof-lista-cista.txt`](lista/aof-lista-cista.txt) | the same addresses without lines marked `#`, for automatic download to a firewall |
 | [`lista/aof-lista.csv`](lista/aof-lista.csv) | the same addresses with source and date, plus 2,067 less reliable ones marked `provjeri` |
 | [`lista/opsezi-provjeriti.txt`](lista/opsezi-provjeriti.txt) | 26 whole /24 ranges, kept apart because they can include unrelated servers |
+| [`IZMJENE.md`](IZMJENE.md) | change history of the list and guide |
 | [`licence/`](licence) | MIT licenses for Cipher Cortex and ThreatDefence |
 
 The CSV is in Bosnian: `izvori` = sources, `vidjena_u_napadu` = seen in an attack (`da` = yes, `nepoznato` = unknown), `zadnji_podatak` = date of the latest data, `preporuka` = recommendation (`blokiraj` = block, `provjeri` = check first), `vlastita pretraga` = my own search.

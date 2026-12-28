@@ -1,10 +1,18 @@
-![AI New Year Apocalypse Cyber Guide: a robot skull in a party hat with fireworks](assets/guide-en.svg)
+![AI New Year Apocalypse Cyber Guide: a menacing robot with red eyes in a Santa hat, ornaments, fireworks and a clock near midnight](assets/guide-en.svg)
 
 # AI New Year Apocalypse: cyber guide
 
 [Bosanski](VODIC.md) | **English** | [Back to the AOF list](README.en.md)
 
 As of 28 December 2026. This guide is for small and mid-sized teams defending a network over the holidays and in January. The recommendations come from agencies and researchers, and each one links to its source. The selection and order are mine.
+
+## If you only have 15 minutes
+
+1. **Close admin panels to the internet.** Firewall, VPN, hypervisor, backup and cloud: turn off public access or limit it to your own IP addresses. ([CERT-EU][certeu], [FBI][fbi])
+2. **Check whether you run IIS or Exchange** and whether the December patches and the temporary protection are in place. If not, that is your next job, and the steps are [here](#check-these-two-systems-first). ([Qualys][qualys], [Microsoft][exchange])
+3. **Name one person who is on call** and authorize them to isolate or shut down a system without waiting. ([CERT-EU][certeu])
+
+If you have time left, compare your web server log with the [AOF list](#the-aof-list-where-it-all-started). The choice of these three steps is mine, and the full list is under [Today](#today).
 
 ## What is happening
 
@@ -30,7 +38,7 @@ This guide grew out of the [AOF list](README.en.md), a free list of **11,445 IP 
 **How to roll it out quickly.** The address for automatic download is:
 
 ```text
-https://raw.githubusercontent.com/ramice/aof-list/main/lista/aof-lista.txt
+https://raw.githubusercontent.com/ramice/aof-list/main/lista/aof-lista-cista.txt
 ```
 
 | Where | How |
@@ -46,63 +54,14 @@ https://raw.githubusercontent.com/ramice/aof-list/main/lista/aof-lista.txt
 None of these? Check a web server log on Linux:
 
 ```bash
-grep -v '^#' lista/aof-lista.txt > aof.txt
-grep -wFf aof.txt access.log
+grep -wFf lista/aof-lista-cista.txt access.log
 ```
 
-After importing, check that the device shows about 11,445 addresses. The file starts with lines marked `#`, and some devices limit the number of addresses. Log first, then block. An address on the list is not proof of an attack, and the list is valid until 10 January 2027.
+After importing, check that the device shows about 11,445 addresses. Some devices limit the number of addresses. This file has only addresses, without lines marked `#`, because not every device skips them. The same list with the date, expiry and sources at the top is [`aof-lista.txt`](lista/aof-lista.txt). Log first, then block. An address on the list is not proof of an attack, and the list is valid until 10 January 2027.
 
 ### Import examples
 
 The examples are based on vendor documentation and have not been tested on devices. Menu and option names differ by version. Back up your configuration before changing it, and try the example outside production first.
-
-#### FortiGate
-
-This example **blocks** the addresses in both directions right away and logs the attempts. Replace `wan1` and `internal` with the names of your interfaces.
-
-```text
-config system external-resource
-    edit "AOF-lista"
-        set type address
-        set resource "https://raw.githubusercontent.com/ramice/aof-list/main/lista/aof-lista.txt"
-        set refresh-rate 1440
-        set server-identity-check basic
-    next
-end
-
-config firewall policy
-    edit 0
-        set name "AOF-in-block"
-        set srcintf "wan1"
-        set dstintf "internal"
-        set srcaddr "AOF-lista"
-        set dstaddr "all"
-        set action deny
-        set match-vip enable
-        set schedule "always"
-        set service "ALL"
-        set logtraffic all
-    next
-    edit 0
-        set name "AOF-out-block"
-        set srcintf "internal"
-        set dstintf "wan1"
-        set srcaddr "all"
-        set dstaddr "AOF-lista"
-        set action deny
-        set schedule "always"
-        set service "ALL"
-        set logtraffic all
-    next
-end
-```
-
-1. Move both policies above the ones that allow traffic.
-2. Open Security Fabric > External Connectors, edit the connector and click View Entries to see the loaded addresses.
-3. If you want to log only at first, create just the connector and compare the addresses with your existing logs. Do not create a new ACCEPT policy only for logging, because it can let through traffic you otherwise block.
-4. If your version does not accept `server-identity-check`, leave that line out.
-
-These policies do not cover access to the FortiGate itself (admin, VPN). Use a local-in policy for that. ([Fortinet, feed][forti], [Fortinet, file format][forti-format], [Fortinet, match-vip][forti-vip])
 
 #### Palo Alto
 
@@ -302,8 +261,6 @@ The text of the guide is under [CC BY-NC 4.0](https://creativecommons.org/licens
 [forti]: https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/891236
 [pfsense]: https://docs.netgate.com/pfsense/en/latest/firewall/aliases-types.html
 [opnsense]: https://docs.opnsense.org/manual/aliases.html
-[forti-format]: https://docs.fortinet.com/document/fortigate/7.6.3/administration-guide/9463
-[forti-vip]: https://community.fortinet.com/t5/FortiGate/Technical-Tip-DENY-Policy-for-Virtual-IP-Firewall-Policy/ta-p/192456
 [pan-cfg]: https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/policy/use-an-external-dynamic-list-in-policy/configure-the-firewall-to-access-an-external-dynamic-list
 [pan-rule]: https://docs.paloaltonetworks.com/network-security/security-policy/administration/objects/external-dynamic-lists/enforce-policy-on-an-external-dynamic-list
 [pan-limit]: https://docs.paloaltonetworks.com/network-security/security-policy/administration/objects/external-dynamic-lists

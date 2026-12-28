@@ -19,13 +19,13 @@ Uz listu možete:
 - dobiti upozorenje kad se računar iz vaše mreže spoji na neku od njih
 - blokirati ih na firewallu prije nego što dođu do vaših servera
 
-[Kako je uvesti na Palo Altu, FortiGateu, pfSenseu, OPNsenseu, Linuxu i u SIEM-u](VODIC.md#aof-lista-od-nje-je-sve-krenulo). Lista ne zamjenjuje zakrpe, MFA i zatvorene admin panele, pa pogledajte i [šta uraditi danas](VODIC.md#danas).
+[Kako je uvesti na Palo Altu, FortiGateu, pfSenseu, OPNsenseu, Linuxu i u SIEM-u](VODIC.md#aof-lista-od-nje-je-sve-krenulo). Lista ne zamjenjuje zakrpe, MFA i zatvorene admin panele, pa pogledajte i [šta uraditi danas](VODIC.md#danas) ili, ako žurite, [šta stane u 15 minuta](VODIC.md#ako-imate-samo-15-minuta).
 
 ## O listi
 
 Većina adresa su serveri na kojima je izložen neki AI alat za automatizovano penetracijsko testiranje, npr. ARTEX, CyberStrikeAI, PentAGI ili Cairn. Manji dio su adrese koje objavljeni izvještaji, npr. FBI-ja i Wiza, povezuju sa stvarnim napadima.
 
-**Osvježeno 28.12.2026:** dodano je 716 adresa, a uklonjeno 228 u odnosu na verziju od 27.12. Uključena su i dva nova izvora.
+**Osvježeno 28.12.2026:** dodano je 716 adresa, a uklonjeno 228 u odnosu na verziju od 27.12. Uključena su i dva nova izvora. [Istorija izmjena](IZMJENE.md)
 
 > [!NOTE]
 > Ovo je moj privatni projekat. Radim ga u svoje ime i ne predstavlja stavove mog poslodavca, klijenata ni bilo koje organizacije. Kontakt: [LinkedIn](https://www.linkedin.com/in/eramic)
@@ -36,7 +36,7 @@ Većina adresa su serveri na kojima je izložen neki AI alat za automatizovano p
 ## Brzi početak s listom
 
 1. Provjerite da na listi nisu vaše adrese, adrese partnera, usluga koje koristite ili vaših pentestera.
-2. Učitajte [`lista/aof-lista.txt`](lista/aof-lista.txt) u firewall i nekoliko dana samo logujte.
+2. Učitajte [`lista/aof-lista-cista.txt`](lista/aof-lista-cista.txt) u firewall i nekoliko dana samo logujte.
 3. Zatim blokirajte u oba smjera i ostavite logovanje uključeno. Ako računar iz vaše mreže pokušava da se spoji na adresu sa liste, provjerite ga.
 4. Uklonite pravila kad lista istekne ili učitajte noviju.
 
@@ -54,9 +54,11 @@ iptables -I OUTPUT -m set --match-set aof dst -j LOG --log-prefix "AOF-out "
 | Fajl | Sadržaj |
 |---|---|
 | [`VODIC.md`](VODIC.md) | vodič sa preporukama i izvorima, [engleska verzija](GUIDE.en.md) |
-| [`lista/aof-lista.txt`](lista/aof-lista.txt) | 11.445 adresa, jedna po redu, za firewall |
+| [`lista/aof-lista.txt`](lista/aof-lista.txt) | 11.445 adresa, jedna po redu, s datumom, rokom i izvorima na početku |
+| [`lista/aof-lista-cista.txt`](lista/aof-lista-cista.txt) | iste adrese bez redova s oznakom `#`, za automatsko preuzimanje na firewall |
 | [`lista/aof-lista.csv`](lista/aof-lista.csv) | iste adrese sa izvorom i datumom, plus 2.067 manje pouzdane sa preporukom `provjeri` |
 | [`lista/opsezi-provjeriti.txt`](lista/opsezi-provjeriti.txt) | 26 cijelih /24 opsega, odvojeno jer mogu zahvatiti tuđe servere |
+| [`IZMJENE.md`](IZMJENE.md) | istorija izmjena liste i vodiča |
 | [`licence/`](licence) | MIT licence za Cipher Cortex i ThreatDefence |
 
 ## Izvori liste

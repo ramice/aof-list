@@ -1,10 +1,18 @@
-![AI New Year Apocalypse Cyber Guide: robotska lobanja s novogodišnjom kapom i vatromet](assets/guide-bs.svg)
+![AI New Year Apocalypse Cyber Guide: prijeteći robot s crvenim očima i Djed Mrazovom kapom, novogodišnje kuglice, vatromet i sat pred ponoć](assets/guide-bs.svg)
 
 # AI New Year Apocalypse: cyber vodič
 
 **Bosanski** | [English](GUIDE.en.md) | [Nazad na AOF listu](README.md)
 
 Stanje na dan 28.12.2026. Vodič je za male i srednje timove koji brane mrežu preko praznika i u januaru. Preporuke su iz objava agencija i istraživača, a izvor stoji uz svaku. Izbor i redoslijed su moji.
+
+## Ako imate samo 15 minuta
+
+1. **Zatvorite admin panele prema internetu.** Firewall, VPN, hypervisor, backup i cloud: ugasite javni pristup ili ga ograničite na svoje IP adrese. ([CERT-EU][certeu], [FBI][fbi])
+2. **Provjerite imate li IIS ili Exchange** i da li su decembarske zakrpe i privremena zaštita na njima. Ako nisu, to je sljedeći posao, a koraci su [ovdje](#prvo-provjerite-ova-dva-sistema). ([Qualys][qualys], [Microsoft][exchange])
+3. **Odredite jednu osobu koja je dežurna** i dajte joj ovlaštenje da izoluje ili ugasi sistem bez čekanja. ([CERT-EU][certeu])
+
+Ako vam ostane vremena, uporedite log web servera s [AOF listom](#aof-lista-od-nje-je-sve-krenulo). Izbor ova tri koraka je moj, a puni spisak je pod [Danas](#danas).
 
 ## Šta se dešava
 
@@ -30,7 +38,7 @@ Ovaj vodič je nastao oko [AOF liste](README.md), besplatne liste od **11.445 IP
 **Kako je brzo uvesti.** Adresa za automatsko preuzimanje je:
 
 ```text
-https://raw.githubusercontent.com/ramice/aof-list/main/lista/aof-lista.txt
+https://raw.githubusercontent.com/ramice/aof-list/main/lista/aof-lista-cista.txt
 ```
 
 | Gdje | Kako |
@@ -46,63 +54,14 @@ https://raw.githubusercontent.com/ramice/aof-list/main/lista/aof-lista.txt
 Nemate ništa od toga? Provjerite log web servera na Linuxu:
 
 ```bash
-grep -v '^#' lista/aof-lista.txt > aof.txt
-grep -wFf aof.txt access.log
+grep -wFf lista/aof-lista-cista.txt access.log
 ```
 
-Poslije uvoza provjerite da li uređaj prikazuje oko 11.445 adresa. Fajl na početku ima redove s oznakom `#`, a neki uređaji imaju i ograničenje broja adresa. Prvo samo logujte, pa blokirajte. Adresa na listi nije dokaz napada, a lista vrijedi do 10.1.2027.
+Poslije uvoza provjerite da li uređaj prikazuje oko 11.445 adresa. Neki uređaji imaju ograničenje broja adresa. Ovaj fajl sadrži samo adrese, bez redova s oznakom `#`, jer ih ne preskače svaki uređaj. Ista lista s datumom, rokom i izvorima na početku je [`aof-lista.txt`](lista/aof-lista.txt). Prvo samo logujte, pa blokirajte. Adresa na listi nije dokaz napada, a lista vrijedi do 10.1.2027.
 
 ### Primjeri uvoza
 
 Primjeri su napisani prema dokumentaciji proizvođača i nisu isprobani na uređajima. Nazivi menija i opcija se razlikuju po verziji. Prije izmjene napravite rezervnu kopiju konfiguracije, a primjer prvo isprobajte van produkcije.
-
-#### FortiGate
-
-Primjer odmah **blokira** adrese u oba smjera i bilježi pokušaje. Zamijenite `wan1` i `internal` nazivima svojih interfejsa.
-
-```text
-config system external-resource
-    edit "AOF-lista"
-        set type address
-        set resource "https://raw.githubusercontent.com/ramice/aof-list/main/lista/aof-lista.txt"
-        set refresh-rate 1440
-        set server-identity-check basic
-    next
-end
-
-config firewall policy
-    edit 0
-        set name "AOF-ulaz-blokada"
-        set srcintf "wan1"
-        set dstintf "internal"
-        set srcaddr "AOF-lista"
-        set dstaddr "all"
-        set action deny
-        set match-vip enable
-        set schedule "always"
-        set service "ALL"
-        set logtraffic all
-    next
-    edit 0
-        set name "AOF-izlaz-blokada"
-        set srcintf "internal"
-        set dstintf "wan1"
-        set srcaddr "all"
-        set dstaddr "AOF-lista"
-        set action deny
-        set schedule "always"
-        set service "ALL"
-        set logtraffic all
-    next
-end
-```
-
-1. Oba pravila pomjerite iznad pravila koja dozvoljavaju saobraćaj.
-2. Otvorite Security Fabric > External Connectors, uredite konektor i kliknite View Entries da vidite učitane adrese.
-3. Ako prvo želite samo logovanje, napravite samo konektor, a adrese uporedite s postojećim logovima. Nemojte praviti novo ACCEPT pravilo samo radi logovanja, jer može propustiti saobraćaj koji inače blokirate.
-4. Ako vaša verzija ne prihvata `server-identity-check`, izostavite taj red.
-
-Pristup samom FortiGateu (admin, VPN) ova pravila ne pokrivaju. Za to služi local-in policy. ([Fortinet, feed][forti], [Fortinet, format fajla][forti-format], [Fortinet, match-vip][forti-vip])
 
 #### Palo Alto
 
@@ -276,8 +235,6 @@ Tekst vodiča je pod licencom [CC BY-NC 4.0](https://creativecommons.org/license
 [forti]: https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/891236
 [pfsense]: https://docs.netgate.com/pfsense/en/latest/firewall/aliases-types.html
 [opnsense]: https://docs.opnsense.org/manual/aliases.html
-[forti-format]: https://docs.fortinet.com/document/fortigate/7.6.3/administration-guide/9463
-[forti-vip]: https://community.fortinet.com/t5/FortiGate/Technical-Tip-DENY-Policy-for-Virtual-IP-Firewall-Policy/ta-p/192456
 [pan-cfg]: https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/policy/use-an-external-dynamic-list-in-policy/configure-the-firewall-to-access-an-external-dynamic-list
 [pan-rule]: https://docs.paloaltonetworks.com/network-security/security-policy/administration/objects/external-dynamic-lists/enforce-policy-on-an-external-dynamic-list
 [pan-limit]: https://docs.paloaltonetworks.com/network-security/security-policy/administration/objects/external-dynamic-lists
