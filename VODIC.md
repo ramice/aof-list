@@ -6,72 +6,22 @@
 
 Stanje na dan 28.12.2026. Vodič je za male i srednje timove koji brane mrežu preko praznika i u januaru. Preporuke su iz objava agencija i istraživača, a izvor stoji uz svaku. Izbor i redoslijed su moji.
 
+> [!CAUTION]
+> Sumnjate da je napad u toku? Idite odmah na [scenarij 2](#scenarij-2-sumnjate-da-ste-pod-napadom).
+
+![Plan u tri koraka: danas, ove sedmice i u januaru](assets/plan-bs.svg)
+
+**Sadržaj:** [Danas](#danas) | [Ove sedmice](#ove-sedmice) | [U januaru](#u-januaru) | [AOF lista](#aof-lista-od-nje-je-sve-krenulo) | [Dva scenarija](#dva-scenarija-kada-logovati-a-kada-odmah-blokirati) | [Gdje prijaviti](#gdje-prijaviti) | [Izvori](#izvori)
+
 ## Šta se dešava
 
 AOF alati (agentic offensive frameworks), kao što su ARTEX, CyberStrikeAI, PentAGI i Cairn, sami izvode većinu koraka penetracijskog testa. Koriste ih i napadači. Microsoft navodi da ARTEX ne donosi nove tehnike, ali da od izviđanja do privilegovanog pristupa može doći za nekoliko minuta ([Microsoft][ms]). Unit 42 je istražio 25 operacija alatom Cairn protiv najmanje 19 organizacija. U 10 organizacija napadači su dobili pristup ili izvukli podatke, uglavnom preko poznatih slabosti ([Help Net Security][helpnet]).
 
 Vrijeme za zakrpe je zato kraće. Microsoft je 8.12. objavio zakrpu za NemesIIS, a prvi pokušaj zloupotrebe zabilježen je već narednog jutra. Napadač je zatim uz ARTEX postavio web shell na 81 server američkih državnih institucija za manje od 13 sati ([Infrawatch][infrawatch]).
 
+![Vremenska linija NemesIIS-a: zakrpa 8.12, prvi pokušaj zloupotrebe narednog jutra, zatim web shell na 81 serveru za manje od 13 sati](assets/brzina-bs.svg)
+
 Napadi su potvrđeni i u Hrvatskoj. Hrvatski NCSC-HR potvrdio je u 2026. niz napada AI agenata na ciljeve u javnom i finansijskom sektoru i IKT uslugama ([Bug.hr][bughr]).
-
-## AOF lista: od nje je sve krenulo
-
-Ovaj vodič je nastao oko [AOF liste](README.md), besplatne liste od **11.445 IP adresa** povezanih s ofanzivnim AI alatima. Jedan je fajl, bez registracije, i možete ga učitati u firewall koji već imate.
-
-**Od čega se sastoji.** Lista spaja šest izvora, među njima FBI, ONYPHE preko offensive.agency i Defensive Networks. Većina adresa su serveri na kojima je izložen ARTEX, CyberStrikeAI, PentAGI ili sličan alat. Za 442 adrese postoji javna informacija da su viđene u napadu. Honeypoti, prepoznate CDN adrese i serveri žrtava su izostavljeni.
-
-**Čemu služi i kako pomaže:**
-
-- **Pogled unazad.** Uporedite listu sa starim logovima i za nekoliko minuta vidite da li vas je neka od ovih adresa već posjetila.
-- **Upozorenje.** Ako se računar iz vaše mreže spaja na adresu s liste, imate konkretan trag za provjeru.
-- **Blokada.** Firewall odbija ove adrese prije nego što dođu do vaših servera.
-- **Kontekst.** CSV za svaku adresu kaže iz kojeg je izvora, koliko je podatak star i da li je viđena u napadu.
-
-**Kako je brzo uvesti.** Adresa za automatsko preuzimanje je:
-
-```text
-https://raw.githubusercontent.com/ramice/aof-list/main/lista/aof-lista-cista.txt
-```
-
-| Gdje | Kako |
-|---|---|
-| Palo Alto | External Dynamic List, tip IP List ([uputstvo][pan]) |
-| FortiGate | IP address threat feed, pa u pravilo kao izvor ili odredište ([uputstvo][forti]) |
-| pfSense | alias tipa URL Table (IPs) ([uputstvo][pfsense]) |
-| OPNsense | alias tipa URL Table (IPs) ([uputstvo][opnsense]) |
-| Linux | ipset i iptables, komande su [u README-u](README.md#brzi-početak-s-listom) |
-| WAF, ACL i drugi firewall | uvezite TXT kao grupu ili listu adresa, ako je uređaj podržava |
-| SIEM | uvezite CSV i poredite ga s logovima |
-
-Nemate ništa od toga? Provjerite log web servera na Linuxu:
-
-```bash
-grep -wFf lista/aof-lista-cista.txt access.log
-```
-
-Poslije uvoza provjerite da li uređaj prikazuje oko 11.445 adresa. Neki uređaji imaju ograničenje broja adresa. Ovaj fajl sadrži samo adrese, bez redova s oznakom `#`, jer ih ne preskače svaki uređaj. Ista lista s datumom, rokom i izvorima na početku je [`aof-lista.txt`](lista/aof-lista.txt). Prvo samo logujte, pa blokirajte. Adresa na listi nije dokaz napada, a lista vrijedi do 10.1.2027.
-
-### Primjeri uvoza
-
-Primjeri su napisani prema dokumentaciji proizvođača i nisu isprobani na uređajima. Nazivi menija i opcija se razlikuju po verziji. Prije izmjene napravite rezervnu kopiju konfiguracije, a primjer prvo isprobajte van produkcije.
-
-#### Palo Alto
-
-1. Objects > External Dynamic Lists > Add. Tip je IP List, a u Source upišite adresu za preuzimanje.
-2. Pošto je adresa HTTPS, izaberite Certificate Profile sa root i intermediate CA certifikatima koji odgovaraju serveru.
-3. Kliknite Test Source URL, izaberite koliko često se lista provjerava, pa OK.
-4. Policies > Security > Add. U jednom pravilu stavite listu kao Source, u drugom kao Destination, a akcija je Deny. Pravila stavite iznad onih koja dozvoljavaju saobraćaj.
-5. Commit, pa provjerite učitane adrese u Objects > External Dynamic Lists i pogotke u Monitor > Logs > Traffic.
-
-Broj adresa je ograničen po modelu, a višak se preskače uz zapis u System logu. ([lista][pan-cfg], [pravilo][pan-rule], [ograničenja][pan-limit])
-
-#### pfSense i OPNsense
-
-1. Firewall > Aliases, novi alias tipa URL Table (IPs) s adresom za preuzimanje i osvježavanjem jednom dnevno.
-2. Napravite pravilo Block na WAN-u s aliasom kao izvorom i pravilo na LAN-u s aliasom kao odredištem. Uključite logovanje i stavite ih iznad pravila koja dozvoljavaju saobraćaj.
-3. Provjerite učitane adrese: na pfSenseu Diagnostics > Tables, na OPNsenseu Firewall > Diagnostics > Aliases.
-
-([pfSense][pfsense], [OPNsense][opnsense])
 
 ## Danas
 
@@ -81,7 +31,7 @@ Broj adresa je ograničen po modelu, a višak se preskače uz zapis u System log
 4. **Odredite ko je dežuran i šta smije sam uraditi.** Dežurni treba unaprijed imati ovlaštenje da instalira hitnu zakrpu, izoluje ili ugasi sistem, opozove pristupne podatke i pozove pomoć. ([CERT-EU][certeu])
 5. **Uklonite početne lozinke i neaktivne naloge.** ([CERT-EU][certeu])
 6. **Provjerite da se logovi zaista prikupljaju:** prijave, administratorske radnje, web serveri i firewall. Microsoft upozorava da prazan rezultat pretrage malo znači ako se logovi ne prikupljaju. ([Microsoft][ms])
-7. **Učitajte [AOF listu](README.md) i prvo samo logujte.** To je jedan od najbržih koraka na ovom spisku, a načini uvoza su [iznad](#aof-lista-od-nje-je-sve-krenulo). Koristite je uz ostale korake: Wiz i britanski NCSC upozoravaju da napadači mijenjaju adrese preko proxyja, pa sama blokada po IP adresi ima ograničen učinak. ([Wiz][wiz], [NCSC UK][uk])
+7. **Učitajte [AOF listu](README.md) i prvo samo logujte.** Ako sumnjate da je napad već u toku, blokirajte odmah, prema [scenariju 2](#scenarij-2-sumnjate-da-ste-pod-napadom). To je jedan od najbržih koraka na ovom spisku, a načini uvoza su [ispod](#aof-lista-od-nje-je-sve-krenulo). Koristite je uz ostale korake: Wiz i britanski NCSC upozoravaju da napadači mijenjaju adrese preko proxyja, pa sama blokada po IP adresi ima ograničen učinak. ([Wiz][wiz], [NCSC UK][uk])
 
 ### Prvo provjerite ova dva sistema
 
@@ -123,14 +73,95 @@ Ostalo provjerite u CISA-inom katalogu ranjivosti koje se iskorištavaju. Od 1. 
 8. **Popravljajte i nalaze niskog rizika**, jer ih ovi alati povezuju u ozbiljan napad. ([CERT-EU][certeu-artex])
 9. **Dogovorite uslove s dobavljačima:** brzo zakrpljivanje, MFA i obavještenje o incidentu. ([CERT-EU][certeu])
 
-## Ako mislite da je napad u toku
+## AOF lista: od nje je sve krenulo
 
-1. Izolujte pogođeni sistem i sačuvajte logove i druge dokaze. Hitnu izolaciju ne odgađajte zbog čekanja na izvoz logova. ([FBI][fbi])
-2. Opozovite kompromitovane pristupne podatke, pa zamijenite sve lozinke i ključeve do kojih je napadač mogao doći. ([FBI][fbi], [Kanada][ca], [CERT-EU][certeu])
-3. Potražite šta je ostalo: nove naloge i ključeve, web shellove, zakazane zadatke i promijenjene adrese za oporavak naloga. ([Kanada][ca])
-4. Prijavite incident odmah, i kad izgleda mali. ([CERT-EU][certeu])
+Ovaj vodič je nastao oko [AOF liste](README.md), besplatne liste od **11.445 IP adresa** povezanih s ofanzivnim AI alatima. Jedan je fajl, bez registracije, i možete ga učitati u firewall koji već imate.
 
-### Gdje prijaviti
+**Od čega se sastoji.** Lista spaja šest izvora, među njima FBI, ONYPHE preko offensive.agency i Defensive Networks. Većina adresa su serveri na kojima je izložen ARTEX, CyberStrikeAI, PentAGI ili sličan alat. Za 442 adrese postoji javna informacija da su viđene u napadu. Honeypoti, prepoznate CDN adrese i serveri žrtava su izostavljeni.
+
+**Čemu služi i kako pomaže:**
+
+- **Pogled unazad.** Uporedite listu sa starim logovima i za nekoliko minuta vidite da li vas je neka od ovih adresa već posjetila.
+- **Upozorenje.** Ako se računar iz vaše mreže spaja na adresu s liste, imate konkretan trag za provjeru.
+- **Blokada.** Firewall odbija ove adrese prije nego što dođu do vaših servera.
+- **Kontekst.** CSV za svaku adresu kaže iz kojeg je izvora, koliko je podatak star i da li je viđena u napadu.
+
+**Kako je brzo uvesti.** Adresa za automatsko preuzimanje je:
+
+```text
+https://raw.githubusercontent.com/ramice/aof-list/main/lista/aof-lista-cista.txt
+```
+
+| Gdje | Kako |
+|---|---|
+| Palo Alto | External Dynamic List, tip IP List ([uputstvo][pan]) |
+| FortiGate | IP address threat feed, pa u pravilo kao izvor ili odredište ([uputstvo][forti]) |
+| pfSense | alias tipa URL Table (IPs) ([uputstvo][pfsense]) |
+| OPNsense | alias tipa URL Table (IPs) ([uputstvo][opnsense]) |
+| Linux | ipset i iptables, komande su [u README-u](README.md#brzi-početak-s-listom) |
+| WAF, ACL i drugi firewall | uvezite TXT kao grupu ili listu adresa, ako je uređaj podržava |
+| SIEM | uvezite CSV i poredite ga s logovima |
+
+Nemate ništa od toga? Provjerite log web servera na Linuxu:
+
+```bash
+grep -wFf lista/aof-lista-cista.txt access.log
+```
+
+Poslije uvoza provjerite da li uređaj prikazuje oko 11.445 adresa. Neki uređaji imaju ograničenje broja adresa. Ovaj fajl sadrži samo adrese, bez redova s oznakom `#`, jer ih ne preskače svaki uređaj. Ista lista s datumom, rokom i izvorima na početku je [`aof-lista.txt`](lista/aof-lista.txt). Kada prvo logovati, a kada odmah blokirati, piše u [scenarijima](#dva-scenarija-kada-logovati-a-kada-odmah-blokirati). Adresa na listi nije dokaz napada, a lista vrijedi do 10.1.2027.
+
+<details>
+<summary><b>Primjeri uvoza za Palo Alto, pfSense i OPNsense</b></summary>
+
+Primjeri su napisani prema dokumentaciji proizvođača i nisu isprobani na uređajima. Nazivi menija i opcija se razlikuju po verziji. Prije izmjene napravite rezervnu kopiju konfiguracije, a primjer prvo isprobajte van produkcije.
+
+#### Palo Alto
+
+1. Objects > External Dynamic Lists > Add. Tip je IP List, a u Source upišite adresu za preuzimanje.
+2. Pošto je adresa HTTPS, izaberite Certificate Profile sa root i intermediate CA certifikatima koji odgovaraju serveru.
+3. Kliknite Test Source URL, izaberite koliko često se lista provjerava, pa OK.
+4. Policies > Security > Add. U jednom pravilu stavite listu kao Source, u drugom kao Destination, a akcija je Deny. Pravila stavite iznad onih koja dozvoljavaju saobraćaj.
+5. Commit, pa provjerite učitane adrese u Objects > External Dynamic Lists i pogotke u Monitor > Logs > Traffic.
+
+Broj adresa je ograničen po modelu, a višak se preskače uz zapis u System logu. ([lista][pan-cfg], [pravilo][pan-rule], [ograničenja][pan-limit])
+
+#### pfSense i OPNsense
+
+1. Firewall > Aliases, novi alias tipa URL Table (IPs) s adresom za preuzimanje i osvježavanjem jednom dnevno.
+2. Napravite pravilo Block na WAN-u s aliasom kao izvorom i pravilo na LAN-u s aliasom kao odredištem. Uključite logovanje i stavite ih iznad pravila koja dozvoljavaju saobraćaj.
+3. Provjerite učitane adrese: na pfSenseu Diagnostics > Tables, na OPNsenseu Firewall > Diagnostics > Aliases.
+
+([pfSense][pfsense], [OPNsense][opnsense])
+
+</details>
+
+## Dva scenarija: kada logovati, a kada odmah blokirati
+
+![Ako nema sumnje na napad, prvo logujte pa blokirajte. Ako sumnjate na napad, odmah blokirajte cijelu listu](assets/scenarij-bs.svg)
+
+### Scenarij 1: imate vremena
+
+Nema znakova napada i listu uvodite unaprijed.
+
+1. Provjerite da na listi nisu vaše adrese, adrese partnera i usluga koje koristite.
+2. Nekoliko dana samo logujte i pogledajte šta bi blokada zahvatila.
+3. Zatim blokirajte u oba smjera i ostavite logovanje uključeno.
+
+### Scenarij 2: sumnjate da ste pod napadom
+
+> [!IMPORTANT]
+> Ovdje nemate vremena za nekoliko dana logovanja. Preporučujem da odmah blokirate sve adrese s liste, u oba smjera. To može spriječiti ili usporiti napad, ali garancije nema. Napadač može doći i s adrese koje na listi nema, a adrese i mijenja preko proxyja ([Wiz][wiz], [NCSC UK][uk]).
+
+**Primjer, izmišljen.** Firma ima ERP portal koji je dostupan s interneta. Petak je navečer, a dežurni u logu portala vidi stotine grešaka, zatim uspješan zahtjev s nepoznate adrese. Server portala odmah poslije toga šalje neobičan saobraćaj prema internetu.
+
+1. **Blokirajte.** Na firewallu, WAF-u ili drugom sistemu blokirajte obostrano svu komunikaciju s adresama s [AOF liste](lista/aof-lista-cista.txt). Vremena za testiranje nema. Prekinite i veze koje su već otvorene, jer ih novo pravilo ne mora prekinuti. ([pfSense][pfstates])
+2. **Izolujte portal.** Skinite ga s interneta i odvojite server od ostatka mreže. Sačuvajte logove i druge dokaze, ali izolaciju ne odgađajte zbog toga. ([FBI][fbi])
+3. **Opozovite pristup i pregledajte server.** Zamijenite lozinke i ključeve do kojih je napadač mogao doći, i one koje portal koristi za bazu. Potražite web shellove, nove naloge i zakazane zadatke. ([FBI][fbi], [Kanada][ca])
+4. **Prijavite incident**, i kad izgleda mali. Kontakti su [ispod](#gdje-prijaviti). ([CERT-EU][certeu])
+
+Blokada ne zamjenjuje ostale korake. Ako prekine nešto što vam treba, napravite izuzetak samo za tu adresu, a ostatak liste ostavite blokiran.
+
+## Gdje prijaviti
 
 Kontakti su preuzeti sa navedenih stranica 28.12.2026. Ako je neko u opasnosti ili je krivično djelo u toku, prvo zovite policiju. Za ostale države pogledajte [spisak u engleskoj verziji](GUIDE.en.md#where-to-report): sve članice EU, Švicarska, Turska i druge.
 
@@ -157,6 +188,9 @@ Izvor: [švicarski NCSC][ch]. Savjet o ažuriranju on daje malim i srednjim firm
 
 ## Izvori
 
+<details>
+<summary>Prikaži spisak izvora</summary>
+
 | Izvor | Datum |
 |---|---|
 | [FBI: AI napadi i preporuke][fbi] | 5.12.2026. |
@@ -182,6 +216,8 @@ Izvor: [švicarski NCSC][ch]. Savjet o ažuriranju on daje malim i srednjim firm
 | [Help Net Security o Cairnu][helpnet] | 12.11.2026. |
 
 Preporuke su prepričane i skraćene. Za tačan tekst otvorite izvor. Navedene organizacije nisu odobrile ovaj vodič niti stoje iza njega.
+
+</details>
 
 ## Pravne napomene i ograničenja
 
@@ -232,3 +268,4 @@ Tekst vodiča je pod licencom [CC BY-NC 4.0](https://creativecommons.org/license
 [pan-cfg]: https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/policy/use-an-external-dynamic-list-in-policy/configure-the-firewall-to-access-an-external-dynamic-list
 [pan-rule]: https://docs.paloaltonetworks.com/network-security/security-policy/administration/objects/external-dynamic-lists/enforce-policy-on-an-external-dynamic-list
 [pan-limit]: https://docs.paloaltonetworks.com/network-security/security-policy/administration/objects/external-dynamic-lists
+[pfstates]: https://docs.netgate.com/pfsense/en/latest/troubleshooting/firewall.html

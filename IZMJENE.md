@@ -11,6 +11,7 @@
 
 - Lista je osvježena iz istih izvora. Novi izvori su Cipher Cortex i ThreatDefence.
 - Dodan je [cyber vodič](VODIC.md) na bosanskom i engleskom.
+- Vodič ima grafike i dva scenarija: kada prvo logovati, a kada odmah blokirati cijelu listu.
 - Dodan je [`aof-lista-cista.txt`](lista/aof-lista-cista.txt), ista lista bez redova s oznakom `#`.
 - Rok liste je ostao isti, 10.1.2027.
 
@@ -31,6 +32,7 @@
 
 - The list was refreshed from the same sources. Cipher Cortex and ThreatDefence are new sources.
 - The [cyber guide](GUIDE.en.md) was added in Bosnian and English.
+- The guide has graphics and two scenarios: when to log first and when to block the whole list right away.
 - [`aof-lista-cista.txt`](lista/aof-lista-cista.txt) was added: the same list without lines marked `#`.
 - The expiry date has not changed: 10 January 2027.
 

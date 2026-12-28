@@ -31,7 +31,7 @@ Većina adresa su serveri na kojima je izložen neki AI alat za automatizovano p
 > Ovo je moj privatni projekat. Radim ga u svoje ime i ne predstavlja stavove mog poslodavca, klijenata ni bilo koje organizacije. Kontakt: [LinkedIn](https://www.linkedin.com/in/eramic)
 
 > [!WARNING]
-> Adresa na listi nije dokaz napada. Ove alate koriste i ovlašteni testeri, istraživači i studenti. Prvo uključite samo logovanje, pa tek onda blokadu.
+> Adresa na listi nije dokaz napada. Ove alate koriste i ovlašteni testeri, istraživači i studenti. Ako nema znakova napada, prvo uključite samo logovanje, pa tek onda blokadu. Ako sumnjate da je napad u toku, preporučujem da odmah blokirate cijelu listu, prema [scenariju 2](VODIC.md#scenarij-2-sumnjate-da-ste-pod-napadom).
 
 ## Brzi početak s listom
 

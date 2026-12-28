@@ -6,72 +6,22 @@
 
 As of 28 December 2026. This guide is for small and mid-sized teams defending a network over the holidays and in January. The recommendations come from agencies and researchers, and each one links to its source. The selection and order are mine.
 
+> [!CAUTION]
+> Do you suspect an attack is under way? Go straight to [scenario 2](#scenario-2-you-suspect-you-are-under-attack).
+
+![A plan in three steps: today, this week and in January](assets/plan-en.svg)
+
+**Contents:** [Today](#today) | [This week](#this-week) | [In January](#in-january) | [AOF list](#the-aof-list-where-it-all-started) | [Two scenarios](#two-scenarios-when-to-log-and-when-to-block-right-away) | [Where to report](#where-to-report) | [Sources](#sources)
+
 ## What is happening
 
 AOF tools (agentic offensive frameworks) such as ARTEX, CyberStrikeAI, PentAGI and Cairn carry out most steps of a penetration test on their own. Attackers use them too. Microsoft says ARTEX brings no new techniques, but can get from reconnaissance to privileged access in a matter of minutes ([Microsoft][ms]). Unit 42 investigated 25 operations run with Cairn against at least 19 organizations. In 10 of them the attackers gained access or pulled data, mostly through familiar weaknesses ([Help Net Security][helpnet]).
 
 That leaves less time to patch. Microsoft released the NemesIIS fix on 8 December, and the first exploit attempt was seen the next morning. An attacker using ARTEX then planted web shells on 81 US government servers in under 13 hours ([Infrawatch][infrawatch]).
 
+![NemesIIS timeline: patch on 8 December, first exploit attempt the next morning, then web shells on 81 servers in under 13 hours](assets/brzina-en.svg)
+
 Attacks have been confirmed in Croatia too. In 2026 its NCSC-HR confirmed a series of AI agent attacks on targets in the public and financial sectors and ICT services ([Bug.hr][bughr]).
-
-## The AOF list: where it all started
-
-This guide grew out of the [AOF list](README.en.md), a free list of **11,445 IP addresses** linked to offensive AI tools. It is one file, needs no registration, and loads into the firewall you already have.
-
-**What is in it.** The list combines six sources, among them the FBI, ONYPHE through offensive.agency, and Defensive Networks. Most addresses are servers with an exposed ARTEX, CyberStrikeAI, PentAGI or similar tool. For 442 addresses there is public information that they were seen in an attack. Honeypots, recognized CDN addresses and victim servers are left out.
-
-**What it is for and how it helps:**
-
-- **Looking back.** Compare the list with your old logs and see in a few minutes whether any of these addresses have already visited you.
-- **Warning.** If a computer on your network connects to a listed address, you have a concrete lead to check.
-- **Blocking.** Your firewall rejects these addresses before they reach your servers.
-- **Context.** For each address, the CSV shows the source, how old the data is and whether it was seen in an attack.
-
-**How to roll it out quickly.** The address for automatic download is:
-
-```text
-https://raw.githubusercontent.com/ramice/aof-list/main/lista/aof-lista-cista.txt
-```
-
-| Where | How |
-|---|---|
-| Palo Alto | External Dynamic List, type IP List ([instructions][pan]) |
-| FortiGate | IP address threat feed, then use it in a policy as source or destination ([instructions][forti]) |
-| pfSense | alias of type URL Table (IPs) ([instructions][pfsense]) |
-| OPNsense | alias of type URL Table (IPs) ([instructions][opnsense]) |
-| Linux | ipset and iptables, the commands are [in the README](README.en.md#quick-start-with-the-list) |
-| WAF, ACL and other firewalls | import the TXT as an address group or list, if the device supports it |
-| SIEM | import the CSV and match it against your logs |
-
-None of these? Check a web server log on Linux:
-
-```bash
-grep -wFf lista/aof-lista-cista.txt access.log
-```
-
-After importing, check that the device shows about 11,445 addresses. Some devices limit the number of addresses. This file has only addresses, without lines marked `#`, because not every device skips them. The same list with the date, expiry and sources at the top is [`aof-lista.txt`](lista/aof-lista.txt). Log first, then block. An address on the list is not proof of an attack, and the list is valid until 10 January 2027.
-
-### Import examples
-
-The examples are based on vendor documentation and have not been tested on devices. Menu and option names differ by version. Back up your configuration before changing it, and try the example outside production first.
-
-#### Palo Alto
-
-1. Objects > External Dynamic Lists > Add. The type is IP List, and Source is the download address.
-2. Because the address is HTTPS, select a Certificate Profile with the root and intermediate CA certificates that match the server.
-3. Click Test Source URL, choose how often the list is checked, then OK.
-4. Policies > Security > Add. Use the list as Source in one rule and as Destination in another, with the action Deny. Put the rules above the ones that allow traffic.
-5. Commit, then check the loaded addresses in Objects > External Dynamic Lists and the matches in Monitor > Logs > Traffic.
-
-The number of addresses is limited by model, and extra entries are skipped with a System log entry. ([list][pan-cfg], [rule][pan-rule], [limits][pan-limit])
-
-#### pfSense and OPNsense
-
-1. Firewall > Aliases, new alias of type URL Table (IPs) with the download address, refreshed once a day.
-2. Create a Block rule on WAN with the alias as source and a rule on LAN with the alias as destination. Turn on logging and put them above the rules that allow traffic.
-3. Check the loaded addresses: Diagnostics > Tables on pfSense, Firewall > Diagnostics > Aliases on OPNsense.
-
-([pfSense][pfsense], [OPNsense][opnsense])
 
 ## Today
 
@@ -81,7 +31,7 @@ The number of addresses is limited by model, and extra entries are skipped with 
 4. **Decide who is on call and what they may do alone.** They should have authority in advance to install an urgent patch, isolate or shut down a system, revoke credentials and call for help. ([CERT-EU][certeu])
 5. **Remove default passwords and dormant accounts.** ([CERT-EU][certeu])
 6. **Check that logs are really being collected:** sign-ins, admin actions, web servers and firewall. Microsoft warns that an empty hunting result means little if the logs are not collected. ([Microsoft][ms])
-7. **Load the [AOF list](README.en.md) and only log matches at first.** It is one of the quickest steps here, and the ways to import it are [above](#the-aof-list-where-it-all-started). Use it together with the other steps: Wiz and the UK NCSC warn that attackers rotate addresses through proxies, so blocking by IP alone has a limited effect. ([Wiz][wiz], [NCSC UK][uk])
+7. **Load the [AOF list](README.en.md) and only log matches at first.** If you suspect an attack is already under way, block right away, following [scenario 2](#scenario-2-you-suspect-you-are-under-attack). It is one of the quickest steps here, and the ways to import it are [below](#the-aof-list-where-it-all-started). Use it together with the other steps: Wiz and the UK NCSC warn that attackers rotate addresses through proxies, so blocking by IP alone has a limited effect. ([Wiz][wiz], [NCSC UK][uk])
 
 ### Check these two systems first
 
@@ -123,14 +73,95 @@ Check the rest against CISA's catalog of exploited vulnerabilities. From 1 to 23
 8. **Fix low-severity findings too**, because these tools chain them into a serious attack. ([CERT-EU][certeu-artex])
 9. **Agree terms with suppliers:** fast patching, MFA and incident notification. ([CERT-EU][certeu])
 
-## If you think an attack is under way
+## The AOF list: where it all started
 
-1. Isolate the affected system and preserve logs and other evidence. Do not delay urgent containment while waiting for log exports. ([FBI][fbi])
-2. Revoke compromised credentials, then replace every password and key the attacker could have reached. ([FBI][fbi], [Canada][ca], [CERT-EU][certeu])
-3. Look for what was left behind: new accounts and keys, web shells, scheduled tasks and changed account recovery addresses. ([Canada][ca])
-4. Report the incident right away, even if it looks small. ([CERT-EU][certeu])
+This guide grew out of the [AOF list](README.en.md), a free list of **11,445 IP addresses** linked to offensive AI tools. It is one file, needs no registration, and loads into the firewall you already have.
 
-### Where to report
+**What is in it.** The list combines six sources, among them the FBI, ONYPHE through offensive.agency, and Defensive Networks. Most addresses are servers with an exposed ARTEX, CyberStrikeAI, PentAGI or similar tool. For 442 addresses there is public information that they were seen in an attack. Honeypots, recognized CDN addresses and victim servers are left out.
+
+**What it is for and how it helps:**
+
+- **Looking back.** Compare the list with your old logs and see in a few minutes whether any of these addresses have already visited you.
+- **Warning.** If a computer on your network connects to a listed address, you have a concrete lead to check.
+- **Blocking.** Your firewall rejects these addresses before they reach your servers.
+- **Context.** For each address, the CSV shows the source, how old the data is and whether it was seen in an attack.
+
+**How to roll it out quickly.** The address for automatic download is:
+
+```text
+https://raw.githubusercontent.com/ramice/aof-list/main/lista/aof-lista-cista.txt
+```
+
+| Where | How |
+|---|---|
+| Palo Alto | External Dynamic List, type IP List ([instructions][pan]) |
+| FortiGate | IP address threat feed, then use it in a policy as source or destination ([instructions][forti]) |
+| pfSense | alias of type URL Table (IPs) ([instructions][pfsense]) |
+| OPNsense | alias of type URL Table (IPs) ([instructions][opnsense]) |
+| Linux | ipset and iptables, the commands are [in the README](README.en.md#quick-start-with-the-list) |
+| WAF, ACL and other firewalls | import the TXT as an address group or list, if the device supports it |
+| SIEM | import the CSV and match it against your logs |
+
+None of these? Check a web server log on Linux:
+
+```bash
+grep -wFf lista/aof-lista-cista.txt access.log
+```
+
+After importing, check that the device shows about 11,445 addresses. Some devices limit the number of addresses. This file has only addresses, without lines marked `#`, because not every device skips them. The same list with the date, expiry and sources at the top is [`aof-lista.txt`](lista/aof-lista.txt). When to log first and when to block right away is covered in the [scenarios](#two-scenarios-when-to-log-and-when-to-block-right-away). An address on the list is not proof of an attack, and the list is valid until 10 January 2027.
+
+<details>
+<summary><b>Import examples for Palo Alto, pfSense and OPNsense</b></summary>
+
+The examples are based on vendor documentation and have not been tested on devices. Menu and option names differ by version. Back up your configuration before changing it, and try the example outside production first.
+
+#### Palo Alto
+
+1. Objects > External Dynamic Lists > Add. The type is IP List, and Source is the download address.
+2. Because the address is HTTPS, select a Certificate Profile with the root and intermediate CA certificates that match the server.
+3. Click Test Source URL, choose how often the list is checked, then OK.
+4. Policies > Security > Add. Use the list as Source in one rule and as Destination in another, with the action Deny. Put the rules above the ones that allow traffic.
+5. Commit, then check the loaded addresses in Objects > External Dynamic Lists and the matches in Monitor > Logs > Traffic.
+
+The number of addresses is limited by model, and extra entries are skipped with a System log entry. ([list][pan-cfg], [rule][pan-rule], [limits][pan-limit])
+
+#### pfSense and OPNsense
+
+1. Firewall > Aliases, new alias of type URL Table (IPs) with the download address, refreshed once a day.
+2. Create a Block rule on WAN with the alias as source and a rule on LAN with the alias as destination. Turn on logging and put them above the rules that allow traffic.
+3. Check the loaded addresses: Diagnostics > Tables on pfSense, Firewall > Diagnostics > Aliases on OPNsense.
+
+([pfSense][pfsense], [OPNsense][opnsense])
+
+</details>
+
+## Two scenarios: when to log and when to block right away
+
+![With no sign of an attack, log first and then block. If you suspect an attack, block the whole list right away](assets/scenarij-en.svg)
+
+### Scenario 1: you have time
+
+There is no sign of an attack and you are adding the list in advance.
+
+1. Check that the list does not contain your own addresses or those of your partners and the services you use.
+2. Only log matches for a few days and see what a block would catch.
+3. Then block in both directions and keep logging on.
+
+### Scenario 2: you suspect you are under attack
+
+> [!IMPORTANT]
+> Here you do not have time for a few days of logging. I recommend blocking every address on the list right away, in both directions. This may stop or slow the attack, but there is no guarantee. An attacker can also come from an address that is not on the list, and can rotate addresses through proxies ([Wiz][wiz], [NCSC UK][uk]).
+
+**Example, invented.** A company has an ERP portal that is reachable from the internet. It is Friday evening, and the person on call sees hundreds of errors in the portal log, then a successful request from an unknown address. Right after that, the portal server starts sending unusual traffic to the internet.
+
+1. **Block.** On the firewall, WAF or other system, block all communication in both directions with the addresses on the [AOF list](lista/aof-lista-cista.txt). There is no time for testing. Also cut connections that are already open, because a new rule may not end them. ([pfSense][pfstates])
+2. **Isolate the portal.** Take it off the internet and separate the server from the rest of the network. Preserve logs and other evidence, but do not delay isolation because of that. ([FBI][fbi])
+3. **Revoke access and examine the server.** Replace the passwords and keys the attacker could have reached, including those the portal uses for its database. Look for web shells, new accounts and scheduled tasks. ([FBI][fbi], [Canada][ca])
+4. **Report the incident**, even if it looks small. Contacts are [below](#where-to-report). ([CERT-EU][certeu])
+
+Blocking does not replace the other steps. If it breaks something you need, make an exception for that address alone and keep the rest of the list blocked.
+
+## Where to report
 
 Contacts taken from the linked pages on 28 December 2026. If someone is in danger or the crime is still going on, call the police first. Some CERTs mainly serve government and critical infrastructure and may refer you to the police.
 
@@ -186,6 +217,9 @@ Source: [Swiss NCSC][ch]. It gives the advice on updates to small and mid-sized 
 
 ## Sources
 
+<details>
+<summary>Show the list of sources</summary>
+
 | Source | Date |
 |---|---|
 | [FBI: AI attacks and recommendations][fbi] | 5 Dec 2026 |
@@ -211,6 +245,8 @@ Source: [Swiss NCSC][ch]. It gives the advice on updates to small and mid-sized 
 | [Help Net Security on Cairn][helpnet] | 12 Nov 2026 |
 
 The recommendations are paraphrased and shortened. Open the source for the exact text. The organizations named here have not approved or endorsed this guide.
+
+</details>
 
 ## Legal notes and limitations
 
@@ -254,3 +290,4 @@ The text of the guide is under [CC BY-NC 4.0](https://creativecommons.org/licens
 [pan-cfg]: https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/policy/use-an-external-dynamic-list-in-policy/configure-the-firewall-to-access-an-external-dynamic-list
 [pan-rule]: https://docs.paloaltonetworks.com/network-security/security-policy/administration/objects/external-dynamic-lists/enforce-policy-on-an-external-dynamic-list
 [pan-limit]: https://docs.paloaltonetworks.com/network-security/security-policy/administration/objects/external-dynamic-lists
+[pfstates]: https://docs.netgate.com/pfsense/en/latest/troubleshooting/firewall.html

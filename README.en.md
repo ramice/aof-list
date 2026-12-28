@@ -31,7 +31,7 @@ Most entries are servers with an exposed AI tool for automated penetration testi
 > This is my personal project. I run it in my own name and it does not represent the views of my employer, clients or any organization. Contact: [LinkedIn](https://www.linkedin.com/in/eramic)
 
 > [!WARNING]
-> An address on this list is not proof of an attack. Authorized testers, researchers and students use these tools too. Start with logging only, and block later.
+> An address on this list is not proof of an attack. Authorized testers, researchers and students use these tools too. If there is no sign of an attack, start with logging only, and block later. If you suspect an attack is under way, I recommend blocking the whole list right away, following [scenario 2](GUIDE.en.md#scenario-2-you-suspect-you-are-under-attack).
 
 ## Quick start with the list
 
