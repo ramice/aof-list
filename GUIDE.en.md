@@ -53,10 +53,10 @@ Check the rest against CISA's catalog of exploited vulnerabilities. From 1 to 23
 
 1. **Turn on MFA for every account reachable from the internet**, including service, guest and supplier accounts where possible. Use passkeys or security keys for administrators. ([Australia][au], [Microsoft][ms])
 2. **List everything visible from the internet and who owns it.** Include partner portals, old services and integrations. ([NCSC UK][uk], [FBI][fbi])
-3. **Find and replace exposed secrets.** Search repositories, `.env` files, scripts, CI/CD and containers. Replace any password or key you find, because deleting it from the code is not enough. ([FBI][fbi], [Microsoft][ms], [Google][google])
+3. **Find and replace exposed credentials** (passwords, keys and tokens). Search repositories, `.env` files, scripts, CI/CD and containers. Replace any password or key you find, because deleting it from the code is not enough. ([FBI][fbi], [Microsoft][ms], [Google][google])
 4. **Review applications with access to your cloud.** Remove OAuth and other third-party apps you do not need. Alert on new keys, permissions and admin roles. ([Canada][ca], [FBI][fbi])
 5. **Put EDR on servers**, starting with those exposed to the internet, and check that every agent is reporting. ([CERT-EU][certeu])
-6. **Alert on behavior:** a sudden rise in failed sign-ins, many errors followed by a successful request, and unusual outbound traffic from servers. ([Canada][ca], [Google][google], [Microsoft][ms])
+6. **Alert on changes in behavior (behavioral analysis):** a sudden rise in failed sign-ins, many errors followed by a successful request, and unusual outbound traffic from servers. ([Canada][ca], [Google][google], [Microsoft][ms])
 7. **Rate-limit** by account, API token and session, not only by IP address. ([NCSC UK][uk])
 8. **Hide detailed errors from visitors.** Keep stack traces, SQL errors and internal paths in internal logs. ([FBI][fbi], [Canada][ca])
 9. **Test restoring from backup** and keep one copy offline. ([Australia][au], [Canada][ca], [Croatia][bughr])
@@ -67,8 +67,8 @@ Check the rest against CISA's catalog of exploited vulnerabilities. From 1 to 23
 2. **Replace permanent keys with short-lived ones** and give each service account only the rights it needs. ([FBI][fbi], [Google][google])
 3. **Automate the first response**, such as revoking accounts and isolating machines. These actions should be approved in advance, narrow and reversible. ([Australia][au], [FBI][fbi])
 4. **Arrange incident response help before you need it.** The Swiss NCSC says such providers are close to capacity. ([Switzerland][ch])
-5. **Rehearse the plan** for an attack that takes minutes, including working without computers. ([Switzerland][ch], [Australia][au])
-6. **Set up decoys**, such as fake keys and accounts nobody should ever use. ([NCSC UK][uk], [Microsoft][ms])
+5. **Rehearse the plan** for an attack that takes only a few minutes, including working without computers. ([Switzerland][ch], [Australia][au])
+6. **Set up decoys (honeypots)**, such as fake keys and accounts nobody should ever use. ([NCSC UK][uk], [Microsoft][ms])
 7. **Limit your own AI tools.** A tool that reads email, tickets or invoices should not make payments or change records or settings without human approval. ([FBI][fbi], [CERT-EU][certeu])
 8. **Fix low-severity findings too**, because these tools chain them into a serious attack. ([CERT-EU][certeu-artex])
 9. **Agree terms with suppliers:** fast patching, MFA and incident notification. ([CERT-EU][certeu])
@@ -206,14 +206,6 @@ Contacts taken from the linked pages on 28 December 2026. If someone is in dange
 | United States | [FBI IC3](https://www.ic3.gov) or a local FBI field office | [FBI](https://www.ic3.gov/PSA/2026/PSA261205) |
 
 Elsewhere, contact your national CERT. If your organization is legally required to report, check the deadline and the competent authority.
-
-## For you personally
-
-- Turn on MFA wherever you can, starting with email and your bank.
-- Install updates regularly.
-- Be careful with unexpected emails, messages and calls. Share personal data only when it is really necessary.
-
-Source: [Swiss NCSC][ch]. It gives the advice on updates to small and mid-sized companies, and the email and bank examples are mine.
 
 ## Sources
 

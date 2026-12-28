@@ -53,10 +53,10 @@ Ostalo provjerite u CISA-inom katalogu ranjivosti koje se iskorištavaju. Od 1. 
 
 1. **Uključite MFA na svim nalozima dostupnim s interneta**, i za servisne, gostujuće i naloge dobavljača gdje je to moguće. Za administratore koristite passkey ili sigurnosni ključ. ([Australija][au], [Microsoft][ms])
 2. **Popišite sve što je vidljivo s interneta i ko je za to odgovoran.** Uključite partnerske portale, stare servise i integracije. ([NCSC UK][uk], [FBI][fbi])
-3. **Pronađite i zamijenite izložene tajne.** Pretražite repozitorije, `.env` fajlove, skripte, CI/CD i kontejnere. Nađenu lozinku ili ključ zamijenite, jer brisanje iz koda nije dovoljno. ([FBI][fbi], [Microsoft][ms], [Google][google])
+3. **Pronađite i zamijenite izložene kredencijale** (lozinke, ključeve i tokene). Pretražite repozitorije, `.env` fajlove, skripte, CI/CD i kontejnere. Nađenu lozinku ili ključ zamijenite, jer brisanje iz koda nije dovoljno. ([FBI][fbi], [Microsoft][ms], [Google][google])
 4. **Pregledajte aplikacije sa pristupom cloudu.** Uklonite nepotrebne OAuth i druge vanjske aplikacije. Uključite upozorenje na nove ključeve, dozvole i administratorske uloge. ([Kanada][ca], [FBI][fbi])
 5. **Postavite EDR na servere**, prvo na one izložene internetu, i provjerite da li svaki agent javlja podatke. ([CERT-EU][certeu])
-6. **Uključite upozorenja na ponašanje:** nagli rast neuspjelih prijava, mnogo grešaka pa uspješan zahtjev i neobičan izlazni saobraćaj sa servera. ([Kanada][ca], [Google][google], [Microsoft][ms])
+6. **Uključite upozorenja na promjene u ponašanju (behavioral analiza):** nagli rast neuspjelih prijava, mnogo grešaka pa uspješan zahtjev i neobičan izlazni saobraćaj sa servera. ([Kanada][ca], [Google][google], [Microsoft][ms])
 7. **Ograničite broj zahtjeva** po nalogu, API tokenu i sesiji, a ne samo po IP adresi. ([NCSC UK][uk])
 8. **Sakrijte detaljne greške od posjetilaca.** Stack trace, SQL greške i interne putanje ostavite samo u internim logovima. ([FBI][fbi], [Kanada][ca])
 9. **Testirajte vraćanje iz rezervne kopije** i držite jednu kopiju van mreže. ([Australija][au], [Kanada][ca], [Hrvatska][bughr])
@@ -67,8 +67,8 @@ Ostalo provjerite u CISA-inom katalogu ranjivosti koje se iskorištavaju. Od 1. 
 2. **Zamijenite trajne ključeve kratkotrajnim** i svakom servisnom nalogu dajte samo prava koja mu trebaju. ([FBI][fbi], [Google][google])
 3. **Automatizujte prvu reakciju**, npr. opoziv naloga i izolaciju računara. Radnje trebaju biti unaprijed odobrene, usko ograničene i povratne. ([Australija][au], [FBI][fbi])
 4. **Dogovorite pomoć za incidente prije nego što zatreba.** Švicarski NCSC navodi da su takve firme blizu popunjenih kapaciteta. ([Švicarska][ch])
-5. **Uvježbajte plan** za napad koji traje minute, uključujući rad bez računara. ([Švicarska][ch], [Australija][au])
-6. **Postavite mamce**, npr. lažne ključeve i naloge koje niko ne bi smio koristiti. ([NCSC UK][uk], [Microsoft][ms])
+5. **Uvježbajte plan** za napad koji traje par minuta, uključujući rad bez računara. ([Švicarska][ch], [Australija][au])
+6. **Postavite mamce (engl. honeypots)**, npr. lažne ključeve i naloge koje niko ne bi smio koristiti. ([NCSC UK][uk], [Microsoft][ms])
 7. **Ograničite vlastite AI alate.** Alat koji čita mailove, tikete ili fakture ne treba bez odobrenja čovjeka plaćati, mijenjati podatke ili postavke. ([FBI][fbi], [CERT-EU][certeu])
 8. **Popravljajte i nalaze niskog rizika**, jer ih ovi alati povezuju u ozbiljan napad. ([CERT-EU][certeu-artex])
 9. **Dogovorite uslove s dobavljačima:** brzo zakrpljivanje, MFA i obavještenje o incidentu. ([CERT-EU][certeu])
@@ -177,14 +177,6 @@ Kontakti su preuzeti sa navedenih stranica 28.12.2026. Ako je neko u opasnosti i
 | Srbija | info@cert.rs ili obrazac na www.cert.rs | [Nacionalni CERT][rs] |
 
 Ako vaša organizacija ima zakonsku obavezu prijave, provjerite rok i nadležni organ.
-
-## Za vas lično
-
-- Uključite MFA gdje god možete, prvo na mailu i u banci.
-- Redovno instalirajte ažuriranja.
-- Budite oprezni s neočekivanim mailovima, porukama i pozivima. Lične podatke dajte samo kad je to zaista potrebno.
-
-Izvor: [švicarski NCSC][ch]. Savjet o ažuriranju on daje malim i srednjim firmama, a primjeri maila i banke su moji.
 
 ## Izvori
 
