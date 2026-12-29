@@ -1,10 +1,10 @@
-![AI New Year Apocalypse Cyber Guide: prijeteći robot s crvenim očima i Djed Mrazovom kapom, novogodišnje kuglice, vatromet i sat pred ponoć](assets/guide-bs.svg)
+![New Year AIpocalypse Survival Guide: prijeteći robot s crvenim očima i Djed Mrazovom kapom, novogodišnje kuglice, vatromet i sat pred ponoć](assets/guide-bs.svg)
 
-# AI New Year Apocalypse: cyber vodič
+# New Year AIpocalypse Survival Guide: cyber vodič
 
 **Bosanski** | [English](GUIDE.en.md) | [Nazad na AOF listu](README.md)
 
-Stanje na dan 28.12.2026. Vodič je za male i srednje timove koji brane mrežu preko praznika i u januaru. Preporuke su iz objava agencija i istraživača, a izvor stoji uz svaku. Izbor i redoslijed su moji.
+Stanje na dan 29.12.2026. Vodič je za male i srednje timove koji brane mrežu preko praznika i u januaru. Preporuke su iz objava agencija i istraživača, a izvor stoji uz svaku. Izbor i redoslijed su moji.
 
 > [!CAUTION]
 > Sumnjate da je napad u toku? Idite odmah na [scenarij 2](#scenarij-2-sumnjate-da-ste-pod-napadom).
@@ -39,15 +39,16 @@ Napadi su potvrđeni i u Hrvatskoj. Hrvatski NCSC-HR potvrdio je u 2026. niz nap
 
 1. Ako sumnjate da je server već kompromitovan, sačuvajte dokaze prije restarta.
 2. Instalirajte .NET Framework zakrpu od 8.12. i vanrednu Windows zakrpu od 10.12. Jedna ne zamjenjuje drugu.
-3. Restartujte server, i to svaki iza load balancera. Zakrpa za NemesIIS nije potpuna bez restarta.
+3. Restartujte cijeli server, i to svaki iza load balancera. Restart samog IIS-a ili application poola nije dovoljan.
 4. Zamijenite ASP.NET machine keys, na svim serverima u farmi istovremeno. Zakrpa ne poništava ključ koji je napadač već uzeo.
 5. Potražite nepoznate ASPX fajlove i neobične procese koje pokreće `w3wp.exe`.
+6. Provjerite tragove crva koji se širi preko ove ranjivosti: fajl `iis.exe`, zakazane zadatke `WinDefUpd` i `WinDefUpdBoot`, izuzetke u Defenderu koje niste vi dodali i skeniranje interneta sa servera. Zakrpa ne uklanja crva koji je već na serveru. ([Microsoft][ms-iis])
 
 Za Windows Server 2012 i 2012 R2 Qualys navodi da su pogođeni i da zakrpa nije navedena. ([Qualys][qualys], [Unit 42][unit42], [Infrawatch][infrawatch])
 
 **Exchange Server (CVE-2026-145693).** Napad ide preko posebno pripremljenog maila koji korisnik otvori u Outlooku na webu. Microsoftova objava, zadnji put mijenjana 10.12., kaže da trajna zakrpa još nije izašla. Za Exchange SE provjerite da li je Emergency Mitigation Service primijenio privremenu zaštitu, a na serverima bez interneta pokrenite EOMT skriptu. Exchange 2016 i 2019 više nemaju podršku i Microsoft ih opisuje kao trajno ranjive. Exchange Online nije pogođen. ([Microsoft][exchange])
 
-Ostalo provjerite u CISA-inom katalogu ranjivosti koje se iskorištavaju. Od 1. do 23.12. dodano ih je 57, između ostalog za Cisco ASA i FTD, Fortinet, F5 BIG-IP, VMware vCenter, Veeam, Drupal i Mitel MiCollab. ([CISA KEV][kev])
+Ostalo provjerite u CISA-inom katalogu ranjivosti koje se iskorištavaju. Od 1. do 29.12. dodane su 64, između ostalog za Cisco ASA i FTD, Fortinet, F5 BIG-IP, VMware vCenter, Veeam, Drupal i Mitel MiCollab. ([CISA KEV][kev])
 
 ## Ove sedmice
 
@@ -75,16 +76,16 @@ Ostalo provjerite u CISA-inom katalogu ranjivosti koje se iskorištavaju. Od 1. 
 
 ## AOF lista: od nje je sve krenulo
 
-Ovaj vodič je nastao oko [AOF liste](README.md), besplatne liste od **11.445 IP adresa** povezanih s ofanzivnim AI alatima. Jedan je fajl, bez registracije, i možete ga učitati u firewall koji već imate.
+Ovaj vodič je nastao oko [AOF liste](README.md), besplatne liste od **14.363 IP adrese** povezane s ofanzivnim AI alatima. Jedan je fajl, bez registracije, i možete ga učitati u firewall koji već imate.
 
-**Od čega se sastoji.** Lista spaja šest izvora, među njima FBI, ONYPHE preko offensive.agency i Defensive Networks. Većina adresa su serveri na kojima je izložen ARTEX, CyberStrikeAI, PentAGI ili sličan alat. Za 442 adrese postoji javna informacija da su viđene u napadu. Honeypoti, prepoznate CDN adrese i serveri žrtava su izostavljeni.
+**Od čega se sastoji.** Lista spaja više izvora, među njima FBI, ONYPHE preko offensive.agency i Defensive Networks. Većina adresa su serveri na kojima je izložen ARTEX, CyberStrikeAI, PentAGI ili sličan alat. Za 444 adrese postoji javna informacija da su viđene u napadu. Honeypoti, prepoznate CDN adrese i serveri žrtava su izostavljeni.
 
 **Čemu služi i kako pomaže:**
 
 - **Pogled unazad.** Uporedite listu sa starim logovima i za nekoliko minuta vidite da li vas je neka od ovih adresa već posjetila.
 - **Upozorenje.** Ako se računar iz vaše mreže spaja na adresu s liste, imate konkretan trag za provjeru.
 - **Blokada.** Firewall odbija ove adrese prije nego što dođu do vaših servera.
-- **Kontekst.** CSV za svaku adresu kaže iz kojeg je izvora, koliko je podatak star i da li je viđena u napadu.
+- **Kontekst.** CSV pokazuje koliko je podatak star i da li je adresa viđena u napadu, a za većinu adresa i izvor.
 
 **Kako je brzo uvesti.** Adresa za automatsko preuzimanje je:
 
@@ -108,7 +109,7 @@ Nemate ništa od toga? Provjerite log web servera na Linuxu:
 grep -wFf lista/aof-lista-cista.txt access.log
 ```
 
-Poslije uvoza provjerite da li uređaj prikazuje oko 11.445 adresa. Neki uređaji imaju ograničenje broja adresa. Ovaj fajl sadrži samo adrese, bez redova s oznakom `#`, jer ih ne preskače svaki uređaj. Ista lista s datumom, rokom i izvorima na početku je [`aof-lista.txt`](lista/aof-lista.txt). Kada prvo logovati, a kada odmah blokirati, piše u [scenarijima](#dva-scenarija-kada-logovati-a-kada-odmah-blokirati). Adresa na listi nije dokaz napada, a lista vrijedi do 10.1.2027.
+Poslije uvoza provjerite da li uređaj prikazuje oko 14.363 adrese. Neki uređaji imaju ograničenje broja adresa. Ovaj fajl sadrži samo adrese, bez redova s oznakom `#`, jer ih ne preskače svaki uređaj. Ista lista s datumom, rokom i izvorima na početku je [`aof-lista.txt`](lista/aof-lista.txt). Kada prvo logovati, a kada odmah blokirati, piše u [scenarijima](#dva-scenarija-kada-logovati-a-kada-odmah-blokirati). Adresa na listi nije dokaz napada, a lista vrijedi do 10.1.2027.
 
 <details>
 <summary><b>Primjeri uvoza za Palo Alto, pfSense i OPNsense</b></summary>
@@ -196,7 +197,7 @@ Ako vaša organizacija ima zakonsku obavezu prijave, provjerite rok i nadležni 
 | [EU CSIRTs Network: upozorenja članica o AI napadima][cnw], za dodatno čitanje | 16.12.2026. |
 | [Australija, cyber.gov.au: iskustva s AI alatima][au] | nije naveden |
 | [Kanadski centar za cyber sigurnost][ca] | izmijenjeno 21.11.2026. |
-| [CISA KEV katalog][kev] | verzija od 23.12.2026. |
+| [CISA KEV katalog][kev] | verzija od 29.12.2026. |
 | [Microsoft o ARTEX-u][ms] | 25.11.2026., izmijenjeno 15.12. |
 | [Microsoft o Exchangeu][exchange] | izmijenjeno 10.12.2026. |
 | [Google i Mandiant][google] | 30.10.2026. |
@@ -204,7 +205,9 @@ Ako vaša organizacija ima zakonsku obavezu prijave, provjerite rok i nadležni 
 | [Fortinet][fortinet], za dodatno čitanje | 22.12.2026. |
 | [Infrawatch o NemesIIS kampanji][infrawatch] | 11.12.2026. |
 | [Qualys o NemesIIS-u][qualys] | 9.12.2026., izmijenjeno 16.12. |
-| [Unit 42 o NemesIIS-u][unit42] | podaci do 12.12.2026. |
+| [Unit 42 o NemesIIS-u][unit42] | izmijenjeno 17.12.2026. |
+| [Microsoft o NemesIIS-u i crvu][ms-iis] | 11.12.2026., dopunjeno 15.12. |
+| [Singapur, CSA i policija: upozorenje o AI napadima][sg], za dodatno čitanje | 27.12.2026. |
 | [Help Net Security o Cairnu][helpnet] | 12.11.2026. |
 
 Preporuke su prepričane i skraćene. Za tačan tekst otvorite izvor. Navedene organizacije nisu odobrile ovaj vodič niti stoje iza njega.
@@ -240,6 +243,8 @@ Tekst vodiča je pod licencom [CC BY-NC 4.0](https://creativecommons.org/license
 [infrawatch]: https://infrawatch.com/blog/artex-us-government-servers-nemesiis
 [qualys]: https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now
 [unit42]: https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
+[ms-iis]: https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
+[sg]: https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/
 [exchange]: https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588
 [kev]: https://github.com/cisagov/kev-data
 [helpnet]: https://www.helpnetsecurity.com/2026/11/12/cairn-autonomous-ai-cyberattacks/

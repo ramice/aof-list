@@ -1,10 +1,10 @@
-![AI New Year Apocalypse Cyber Guide: a menacing robot with red eyes in a Santa hat, ornaments, fireworks and a clock near midnight](assets/guide-en.svg)
+![New Year AIpocalypse Survival Guide: a menacing robot with red eyes in a Santa hat, ornaments, fireworks and a clock near midnight](assets/guide-en.svg)
 
-# AI New Year Apocalypse: cyber guide
+# New Year AIpocalypse Survival Guide
 
 [Bosanski](VODIC.md) | **English** | [Back to the AOF list](README.en.md)
 
-As of 28 December 2026. This guide is for small and mid-sized teams defending a network over the holidays and in January. The recommendations come from agencies and researchers, and each one links to its source. The selection and order are mine.
+As of 29 December 2026. This guide is for small and mid-sized teams defending a network over the holidays and in January. The recommendations come from agencies and researchers, and each one links to its source. The selection and order are mine.
 
 > [!CAUTION]
 > Do you suspect an attack is under way? Go straight to [scenario 2](#scenario-2-you-suspect-you-are-under-attack).
@@ -39,15 +39,16 @@ Attacks have been confirmed in Croatia too. In 2026 its NCSC-HR confirmed a seri
 
 1. If you suspect the server is already compromised, preserve evidence before restarting.
 2. Install the .NET Framework update of 8 December and the out-of-band Windows update of 10 December. One does not replace the other.
-3. Restart the server, including every node behind a load balancer. The NemesIIS fix is not complete without a restart.
+3. Reboot the whole server, including every node behind a load balancer. Restarting only IIS or the application pool is not enough.
 4. Rotate the ASP.NET machine keys, on all servers in a farm at the same time. The patch does not cancel a key the attacker already has.
 5. Look for unknown ASPX files and unusual processes started by `w3wp.exe`.
+6. Check for traces of the worm that spreads through this vulnerability: the file `iis.exe`, scheduled tasks `WinDefUpd` and `WinDefUpdBoot`, Defender exclusions you did not add, and internet scanning from the server. The patch does not remove a worm that is already there. ([Microsoft][ms-iis])
 
 For Windows Server 2012 and 2012 R2, Qualys says they are affected and that no fix is listed. ([Qualys][qualys], [Unit 42][unit42], [Infrawatch][infrawatch])
 
 **Exchange Server (CVE-2026-145693).** The attack uses a specially crafted email that a user opens in Outlook on the web. Microsoft's post, last changed on 10 December, says a permanent fix is not out yet. On Exchange SE, check that the Emergency Mitigation Service has applied the temporary protection. On servers without internet access, run the EOMT script. Exchange 2016 and 2019 are out of support and Microsoft describes them as permanently vulnerable. Exchange Online is not affected. ([Microsoft][exchange])
 
-Check the rest against CISA's catalog of exploited vulnerabilities. From 1 to 23 December it gained 57 entries, including Cisco ASA and FTD, Fortinet, F5 BIG-IP, VMware vCenter, Veeam, Drupal and Mitel MiCollab. ([CISA KEV][kev])
+Check the rest against CISA's catalog of exploited vulnerabilities. From 1 to 29 December it gained 64 entries, including Cisco ASA and FTD, Fortinet, F5 BIG-IP, VMware vCenter, Veeam, Drupal and Mitel MiCollab. ([CISA KEV][kev])
 
 ## This week
 
@@ -75,16 +76,16 @@ Check the rest against CISA's catalog of exploited vulnerabilities. From 1 to 23
 
 ## The AOF list: where it all started
 
-This guide grew out of the [AOF list](README.en.md), a free list of **11,445 IP addresses** linked to offensive AI tools. It is one file, needs no registration, and loads into the firewall you already have.
+This guide grew out of the [AOF list](README.en.md), a free list of **14,363 IP addresses** linked to offensive AI tools. It is one file, needs no registration, and loads into the firewall you already have.
 
-**What is in it.** The list combines six sources, among them the FBI, ONYPHE through offensive.agency, and Defensive Networks. Most addresses are servers with an exposed ARTEX, CyberStrikeAI, PentAGI or similar tool. For 442 addresses there is public information that they were seen in an attack. Honeypots, recognized CDN addresses and victim servers are left out.
+**What is in it.** The list combines several sources, among them the FBI, ONYPHE through offensive.agency, and Defensive Networks. Most addresses are servers with an exposed ARTEX, CyberStrikeAI, PentAGI or similar tool. For 444 addresses there is public information that they were seen in an attack. Honeypots, recognized CDN addresses and victim servers are left out.
 
 **What it is for and how it helps:**
 
 - **Looking back.** Compare the list with your old logs and see in a few minutes whether any of these addresses have already visited you.
 - **Warning.** If a computer on your network connects to a listed address, you have a concrete lead to check.
 - **Blocking.** Your firewall rejects these addresses before they reach your servers.
-- **Context.** For each address, the CSV shows the source, how old the data is and whether it was seen in an attack.
+- **Context.** The CSV shows how old the data is and whether the address was seen in an attack, and for most addresses also the source.
 
 **How to roll it out quickly.** The address for automatic download is:
 
@@ -108,7 +109,7 @@ None of these? Check a web server log on Linux:
 grep -wFf lista/aof-lista-cista.txt access.log
 ```
 
-After importing, check that the device shows about 11,445 addresses. Some devices limit the number of addresses. This file has only addresses, without lines marked `#`, because not every device skips them. The same list with the date, expiry and sources at the top is [`aof-lista.txt`](lista/aof-lista.txt). When to log first and when to block right away is covered in the [scenarios](#two-scenarios-when-to-log-and-when-to-block-right-away). An address on the list is not proof of an attack, and the list is valid until 10 January 2027.
+After importing, check that the device shows about 14,363 addresses. Some devices limit the number of addresses. This file has only addresses, without lines marked `#`, because not every device skips them. The same list with the date, expiry and sources at the top is [`aof-lista.txt`](lista/aof-lista.txt). When to log first and when to block right away is covered in the [scenarios](#two-scenarios-when-to-log-and-when-to-block-right-away). An address on the list is not proof of an attack, and the list is valid until 10 January 2027.
 
 <details>
 <summary><b>Import examples for Palo Alto, pfSense and OPNsense</b></summary>
@@ -225,7 +226,7 @@ Elsewhere, contact your national CERT. If your organization is legally required 
 | [EU CSIRTs Network: member warnings on AI attacks][cnw], further reading | 16 Dec 2026 |
 | [Australia, cyber.gov.au: experiences with AI tools][au] | not stated |
 | [Canadian Centre for Cyber Security][ca] | modified 21 Nov 2026 |
-| [CISA KEV catalog][kev] | version of 23 Dec 2026 |
+| [CISA KEV catalog][kev] | version of 29 Dec 2026 |
 | [Microsoft on ARTEX][ms] | 25 Nov 2026, modified 15 Dec |
 | [Microsoft on Exchange][exchange] | modified 10 Dec 2026 |
 | [Google and Mandiant][google] | 30 Oct 2026 |
@@ -233,7 +234,9 @@ Elsewhere, contact your national CERT. If your organization is legally required 
 | [Fortinet][fortinet], further reading | 22 Dec 2026 |
 | [Infrawatch on the NemesIIS campaign][infrawatch] | 11 Dec 2026 |
 | [Qualys on NemesIIS][qualys] | 9 Dec 2026, modified 16 Dec |
-| [Unit 42 on NemesIIS][unit42] | data up to 12 Dec 2026 |
+| [Unit 42 on NemesIIS][unit42] | modified 17 Dec 2026 |
+| [Microsoft on NemesIIS and the worm][ms-iis] | 11 Dec 2026, updated 15 Dec |
+| [Singapore, CSA and police: warning about AI attacks][sg], for further reading | 27 Dec 2026 |
 | [Help Net Security on Cairn][helpnet] | 12 Nov 2026 |
 
 The recommendations are paraphrased and shortened. Open the source for the exact text. The organizations named here have not approved or endorsed this guide.
@@ -269,6 +272,8 @@ The text of the guide is under [CC BY-NC 4.0](https://creativecommons.org/licens
 [infrawatch]: https://infrawatch.com/blog/artex-us-government-servers-nemesiis
 [qualys]: https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now
 [unit42]: https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
+[ms-iis]: https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
+[sg]: https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/
 [exchange]: https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588
 [kev]: https://github.com/cisagov/kev-data
 [helpnet]: https://www.helpnetsecurity.com/2026/11/12/cairn-autonomous-ai-cyberattacks/
