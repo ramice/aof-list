@@ -12,7 +12,7 @@
 
 Ovdje su dvije stvari za one koji brane mrežu, a nemaju plaćen izvor podataka o prijetnjama:
 
-- **[AOF lista](lista/aof-lista.txt):** 17.907 IP adresa povezane s ofanzivnim AI alatima, iz više izvora, u jednom fajlu za vaš firewall. Besplatno i bez registracije.
+- **[AOF lista](lista/aof-lista.txt):** 17.895 IP adresa povezane s ofanzivnim AI alatima, iz više izvora, u jednom fajlu za vaš firewall. Besplatno i bez registracije.
 - **[Survival Guide](VODIC.md), cyber vodič:** šta uraditi danas, ove sedmice i u januaru, prema preporukama FBI-ja, CERT-EU-a, Microsofta, Googlea i drugih, sa linkom na izvor uz svaku.
 
 Uz listu možete:
@@ -27,7 +27,7 @@ Uz listu možete:
 
 Većina adresa su serveri na kojima je izložen neki AI alat za automatizovano penetracijsko testiranje, npr. ARTEX, CyberStrikeAI, PentAGI ili Cairn. Manji dio su adrese koje objavljeni izvještaji, npr. FBI-ja i Wiza, povezuju sa stvarnim napadima.
 
-**Osvježeno 31.12.2026:** treće osvježavanje istog dana, dodano je 211 adresa u odnosu na prethodnu verziju. [Istorija izmjena](IZMJENE.md)
+**Osvježeno 31.12.2026:** treće osvježavanje istog dana, dodano je 269, a uklonjeno 70 u odnosu na poslijepodnevnu verziju. [Istorija izmjena](IZMJENE.md)
 
 > [!NOTE]
 > Ovo je moj privatni projekat. Radim ga u svoje ime i ne predstavlja stavove mog poslodavca, klijenata ni bilo koje organizacije. Kontakt: [LinkedIn](https://www.linkedin.com/in/eramic)
@@ -56,9 +56,9 @@ iptables -I OUTPUT -m set --match-set aof dst -j LOG --log-prefix "AOF-out "
 | Fajl | Sadržaj |
 |---|---|
 | [`VODIC.md`](VODIC.md) | vodič sa preporukama i izvorima, [engleska verzija](GUIDE.en.md) |
-| [`lista/aof-lista.txt`](lista/aof-lista.txt) | 17.907 adresa, jedna po redu, s datumom, rokom i izvorima na početku |
+| [`lista/aof-lista.txt`](lista/aof-lista.txt) | 17.895 adresa, jedna po redu, s datumom, rokom i izvorima na početku |
 | [`lista/aof-lista-cista.txt`](lista/aof-lista-cista.txt) | iste adrese bez redova s oznakom `#`, za automatsko preuzimanje na firewall |
-| [`lista/aof-lista.csv`](lista/aof-lista.csv) | iste adrese s datumom, a većina i s izvorom, plus 6.305 manje pouzdanih sa preporukom `provjeri` |
+| [`lista/aof-lista.csv`](lista/aof-lista.csv) | iste adrese s datumom, a većina i s izvorom, plus 6.285 manje pouzdanih sa preporukom `provjeri` |
 | [`lista/opsezi-provjeriti.txt`](lista/opsezi-provjeriti.txt) | 26 cijelih /24 opsega, odvojeno jer mogu zahvatiti tuđe servere |
 | [`IZMJENE.md`](IZMJENE.md) | istorija izmjena liste i vodiča |
 | [`licence/`](licence) | MIT licence izvora |
@@ -71,18 +71,18 @@ Većina podataka je iz javnih izvora. Spojio sam ih, filtrirao i skratio. Podatk
 
 | Izvor | Adresa | Podaci od | Licenca |
 |---|---:|---|---|
-| [offensive.agency](https://www.offensive.agency), data by ONYPHE, preko [dnevne kopije](https://github.com/jonathanhsong/AOF_IOCs) | 6.424 | 30.12.2026. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| [Defensive Networks ARTEX IOC Feed](https://github.com/Defensive-Networks/ARTEX_IOC_FEED) | 1.354 | 22.12.2026. | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| [offensive.agency](https://www.offensive.agency), data by ONYPHE, preko [dnevne kopije](https://github.com/jonathanhsong/AOF_IOCs) | 6.160 | 31.12.2026. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Defensive Networks ARTEX IOC Feed](https://github.com/Defensive-Networks/ARTEX_IOC_FEED) | 1.347 | 22.12.2026. | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | [Cipher Cortex, artex-iocs](https://github.com/CipherCortex/artex-iocs) | 972 | 31.12.2026. | [MIT](licence/CipherCortex-MIT.txt) |
 | [ThreatDefence, agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) | 219 | 31.12.2026. | [MIT](licence/ThreatDefence-MIT.txt) |
-| Vlastita pretraga javnih izvora | 3.521 | 27.12.2026. | |
+| Vlastita pretraga javnih izvora | 3.522 | 27.12.2026. | |
 | Vlastita zapažanja, veza s AOF alatima nije potvrđena za 30 od 31 adrese | 31 | 31.12.2026. | |
-| [ThreatBook, ARTEX feed](https://threatbook.io/hubfs/Feeds/ARTEX.txt) | 3.268 | 31.12.2026. | nije navedena |
-| [C2IntelFeeds](https://github.com/drb-ra/C2IntelFeeds) | 5.776 | 31.12.2026. | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| [Offensive AI Intelligence](https://github.com/fareedfauzi/offensive-ai-intel) | 8.103 | 30.12.2026. | [MIT](licence/OffensiveAIIntelligence-MIT.txt) |
+| [ThreatBook, ARTEX feed](https://threatbook.io/hubfs/Feeds/ARTEX.txt) | 3.269 | 31.12.2026. | nije navedena |
+| [C2IntelFeeds](https://github.com/drb-ra/C2IntelFeeds) | 5.782 | 31.12.2026. | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| [Offensive AI Intelligence](https://github.com/fareedfauzi/offensive-ai-intel) | 8.094 | 30.12.2026. | [MIT](licence/OffensiveAIIntelligence-MIT.txt) |
 | [artex-threat-intel](https://github.com/dale-sapalonah/artex-threat-intel) | 112 | 29.12.2026. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Secure Data Solutions, artex-hunting-pack](https://github.com/SecureDataSolutions/artex-hunting-pack) | 71 | 30.12.2026. | [MIT](licence/SecureDataSolutions-MIT.txt) |
-| [stopartex.com](https://stopartex.com/iocs) | 6.702 | 30.12.2026. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [stopartex.com](https://stopartex.com/iocs) | 6.672 | 30.12.2026. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [ARTEX Intel](https://artexintel.com/iocs) | 37 | 31.12.2026. | nije navedena |
 | [VulnCheck](https://www.vulncheck.com/blog/hunting-for-artex) | 21 | 16.12.2026. | nije navedena |
 | [CSIRT Italia, javni MISP feed](https://www.csirt.gov.it/feed-misp/) | 1.553 | 31.12.2026. | TLP:CLEAR |
@@ -97,7 +97,7 @@ Tabela prikazuje glavne izvore, pa se zbir ne poklapa s ukupnim brojem. Za 499 a
 - Nisam skenirao internet, otvarao panele, prijavljivao se na njih niti provjeravao pojedinačne adrese.
 - Lista brzo zastarijeva. Provajderi dodjeljuju adrese drugima, pa blokada može pogoditi nekoga ko s ovim alatima nema veze.
 - FBI za svoje adrese traži da se provjere prije blokade. offensive.agency svoje podatke opisuje kao trag za provjeru, a ne kao dovoljan razlog za blokadu.
-- Na listi su i neke izlazne adrese Tor mreže i adrese običnih korisničkih priključaka. Njih dijeli ili naslijedi više ljudi, pa blokada može pogoditi i nekoga ko nema veze s napadima.
+- Na listi su i neke izlazne adrese Tor mreže i vjerovatno adrese običnih korisničkih priključaka. Njih dijeli ili naslijedi više ljudi, pa blokada može pogoditi i nekoga ko nema veze s napadima.
 - Ima lažnih pogodaka, a lista je nepotpuna. Preimenovane verzije i paneli koji nisu izloženi internetu nisu uhvaćeni.
 - Lista ne zamjenjuje ažuriranje sistema, višefaktorsku prijavu, rezervne kopije ni nadzor mreže.
 - Koristite je na vlastitu odgovornost. Dajem je bez ikakve garancije i, u mjeri u kojoj to zakon dozvoljava, ne odgovaram za štetu ili prekid rada zbog njene upotrebe.

@@ -4,7 +4,7 @@
 
 | Datum liste | Adresa | Dodano | Uklonjeno | Viđene u napadu | Za provjeru |
 |---|---:|---:|---:|---:|---:|
-| 31.12.2026, treće osvježavanje | 17.907 | 211 | 0 | 499 | 6.305 |
+| 31.12.2026, treće osvježavanje | 17.895 | 269 | 70 | 499 | 6.285 |
 | 31.12.2026, poslijepodne | 17.696 | 1.952 | 4 | 499 | 6.365 |
 | 31.12.2026, jutro | 15.748 | 2.916 | 1.531 | 482 | 6.557 |
 | 29.12.2026. | 14.363 | 5.969 | 3.051 | 444 | 1.629 |
@@ -14,7 +14,8 @@
 **31.12.2026, treće osvježavanje**
 
 - Novi izvor je javni MISP feed italijanskog CSIRT-a.
-- Dodano je i 30 adresa iz vlastitih zapažanja. Za njih nije potvrđena veza s AOF alatima. Među njima ima izlaznih adresa Tor mreže i običnih korisničkih priključaka.
+- Dodano je i 30 adresa iz vlastitih zapažanja. Za njih nije potvrđena veza s AOF alatima.
+- offensive.agency i C2IntelFeeds su ponovo preuzeti jer imaju novije podatke. Uklonjene su adrese koje više nemaju dovoljno svježih potvrda.
 - Preporuke u vodiču i rok liste (10.1.2027) su isti.
 
 **31.12.2026, poslijepodne**
@@ -58,7 +59,7 @@
 
 | List date | Addresses | Added | Removed | Seen in attacks | To check |
 |---|---:|---:|---:|---:|---:|
-| 31 Dec 2026, third refresh | 17,907 | 211 | 0 | 499 | 6,305 |
+| 31 Dec 2026, third refresh | 17,895 | 269 | 70 | 499 | 6,285 |
 | 31 Dec 2026, afternoon | 17,696 | 1,952 | 4 | 499 | 6,365 |
 | 31 Dec 2026, morning | 15,748 | 2,916 | 1,531 | 482 | 6,557 |
 | 29 Dec 2026 | 14,363 | 5,969 | 3,051 | 444 | 1,629 |
@@ -68,7 +69,8 @@
 **31 December 2026, third refresh**
 
 - The public MISP feed of CSIRT Italia is a new source.
-- 30 addresses from my own observations were also added. Their link to AOF tools is not confirmed. Some are Tor exits and ordinary customer connections.
+- 30 addresses from my own observations were also added. Their link to AOF tools is not confirmed.
+- offensive.agency and C2IntelFeeds were downloaded again because they have newer data. Addresses without enough recent confirmation were removed.
 - The recommendations in the guide and the expiry date (10 January 2027) are the same.
 
 **31 December 2026, afternoon**
