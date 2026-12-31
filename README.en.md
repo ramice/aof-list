@@ -12,7 +12,7 @@
 
 Two things for people who defend a network and have no paid threat intelligence feed:
 
-- **[AOF list](lista/aof-lista.txt):** 15,748 IP addresses linked to offensive AI tools, from several sources, in one file for your firewall. Free and with no registration.
+- **[AOF list](lista/aof-lista.txt):** 17,696 IP addresses linked to offensive AI tools, from several sources, in one file for your firewall. Free and with no registration.
 - **[Survival Guide](GUIDE.en.md), a cyber guide:** what to do today, this week and in January, based on recommendations from the FBI, CERT-EU, Microsoft, Google and others, each with a link to its source.
 
 With the list you can:
@@ -27,7 +27,7 @@ With the list you can:
 
 Most entries are servers with an exposed AI tool for automated penetration testing, such as ARTEX, CyberStrikeAI, PentAGI or Cairn. A smaller part are addresses that published reports, for example from the FBI and Wiz, link to real attacks.
 
-**Refreshed on 31 December 2026:** 2,916 addresses added and 1,531 removed since the 29 December version. [Change history](IZMJENE.md#change-history)
+**Refreshed on 31 December 2026:** second refresh of the day, 1,952 addresses added and 4 removed since the morning version. [Change history](IZMJENE.md#change-history)
 
 > [!NOTE]
 > This is my personal project. I run it in my own name and it does not represent the views of my employer, clients or any organization. Contact: [LinkedIn](https://www.linkedin.com/in/eramic)
@@ -56,9 +56,9 @@ iptables -I OUTPUT -m set --match-set aof dst -j LOG --log-prefix "AOF-out "
 | File | Contents |
 |---|---|
 | [`GUIDE.en.md`](GUIDE.en.md) | the guide with recommendations and sources, [Bosnian version](VODIC.md) |
-| [`lista/aof-lista.txt`](lista/aof-lista.txt) | 15,748 addresses, one per line, with the date, expiry and sources at the top |
+| [`lista/aof-lista.txt`](lista/aof-lista.txt) | 17,696 addresses, one per line, with the date, expiry and sources at the top |
 | [`lista/aof-lista-cista.txt`](lista/aof-lista-cista.txt) | the same addresses without lines marked `#`, for automatic download to a firewall |
-| [`lista/aof-lista.csv`](lista/aof-lista.csv) | the same addresses with a date, most of them also with a source, plus 6,557 less reliable ones marked `provjeri` |
+| [`lista/aof-lista.csv`](lista/aof-lista.csv) | the same addresses with a date, most of them also with a source, plus 6,365 less reliable ones marked `provjeri` |
 | [`lista/opsezi-provjeriti.txt`](lista/opsezi-provjeriti.txt) | 26 whole /24 ranges, kept apart because they can include unrelated servers |
 | [`IZMJENE.md`](IZMJENE.md) | change history of the list and guide |
 | [`licence/`](licence) | MIT licenses of the sources |
@@ -73,19 +73,22 @@ Most of the data comes from public sources. I merged, filtered and shortened it.
 
 | Source | Addresses | Data as of | License |
 |---|---:|---|---|
-| [offensive.agency](https://www.offensive.agency), data by ONYPHE, via a [daily mirror](https://github.com/jonathanhsong/AOF_IOCs) | 6,421 | 30 Dec 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| [Defensive Networks ARTEX IOC Feed](https://github.com/Defensive-Networks/ARTEX_IOC_FEED) | 1,293 | 22 Dec 2026 | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
-| [Cipher Cortex, artex-iocs](https://github.com/CipherCortex/artex-iocs) | 919 | 30 Dec 2026 | [MIT](licence/CipherCortex-MIT.txt) |
+| [offensive.agency](https://www.offensive.agency), data by ONYPHE, via a [daily mirror](https://github.com/jonathanhsong/AOF_IOCs) | 6,423 | 30 Dec 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Defensive Networks ARTEX IOC Feed](https://github.com/Defensive-Networks/ARTEX_IOC_FEED) | 1,347 | 22 Dec 2026 | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| [Cipher Cortex, artex-iocs](https://github.com/CipherCortex/artex-iocs) | 950 | 31 Dec 2026 | [MIT](licence/CipherCortex-MIT.txt) |
 | [ThreatDefence, agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) | 219 | 31 Dec 2026 | [MIT](licence/ThreatDefence-MIT.txt) |
 | My own search of public sources | 3,521 | 27 Dec 2026 | |
-| [ThreatBook, ARTEX feed](https://threatbook.io/hubfs/Feeds/ARTEX.txt) | 1,180 | 30 Dec 2026 | not stated |
-| [C2IntelFeeds](https://github.com/drb-ra/C2IntelFeeds) | 5,705 | 31 Dec 2026 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| [Offensive AI Intelligence](https://github.com/fareedfauzi/offensive-ai-intel) | 6,978 | 30 Dec 2026 | [MIT](licence/OffensiveAIIntelligence-MIT.txt) |
+| [ThreatBook, ARTEX feed](https://threatbook.io/hubfs/Feeds/ARTEX.txt) | 3,268 | 31 Dec 2026 | not stated |
+| [C2IntelFeeds](https://github.com/drb-ra/C2IntelFeeds) | 5,762 | 31 Dec 2026 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| [Offensive AI Intelligence](https://github.com/fareedfauzi/offensive-ai-intel) | 8,049 | 30 Dec 2026 | [MIT](licence/OffensiveAIIntelligence-MIT.txt) |
 | [artex-threat-intel](https://github.com/dale-sapalonah/artex-threat-intel) | 112 | 29 Dec 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| [Secure Data Solutions, artex-hunting-pack](https://github.com/SecureDataSolutions/artex-hunting-pack) | 72 | 30 Dec 2026 | [MIT](licence/SecureDataSolutions-MIT.txt) |
+| [Secure Data Solutions, artex-hunting-pack](https://github.com/SecureDataSolutions/artex-hunting-pack) | 71 | 30 Dec 2026 | [MIT](licence/SecureDataSolutions-MIT.txt) |
+| [stopartex.com](https://stopartex.com/iocs) | 6,702 | 30 Dec 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [ARTEX Intel](https://artexintel.com/iocs) | 37 | 31 Dec 2026 | not stated |
+| [VulnCheck](https://www.vulncheck.com/blog/hunting-for-artex) | 21 | 16 Dec 2026 | not stated |
 | [FBI IC3, PSA](https://www.ic3.gov/PSA/2026/PSA261205) | 102 | 5 Dec 2026 | not stated |
 
-The table shows the main sources, so the sum does not match the total. For 482 addresses there is public information that they were seen in an attack, according to published reports, for example from the FBI and [Wiz Research](https://github.com/wiz-sec-public/wiz-research-iocs). The sources have not approved or endorsed this list.
+The table shows the main sources, so the sum does not match the total. For 499 addresses there is public information that they were seen in an attack, according to published reports, for example from the FBI and [Wiz Research](https://github.com/wiz-sec-public/wiz-research-iocs). The sources have not approved or endorsed this list.
 
 **Left out:** addresses tagged as honeypots, CDN and shared addresses that were recognized, victim servers, and addresses that need a manual check, such as educational and government institutions.
 

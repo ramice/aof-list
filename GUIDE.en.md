@@ -76,9 +76,9 @@ Check the rest against CISA's catalog of exploited vulnerabilities. From 1 to 29
 
 ## The AOF list: where it all started
 
-This guide grew out of the [AOF list](README.en.md), a free list of **15,748 IP addresses** linked to offensive AI tools. It is one file, needs no registration, and loads into the firewall you already have.
+This guide grew out of the [AOF list](README.en.md), a free list of **17,696 IP addresses** linked to offensive AI tools. It is one file, needs no registration, and loads into the firewall you already have.
 
-**What is in it.** The list combines several sources, among them the FBI, ONYPHE through offensive.agency, and Defensive Networks. Most addresses are servers with an exposed ARTEX, CyberStrikeAI, PentAGI or similar tool. For 482 addresses there is public information that they were seen in an attack. Honeypots, recognized CDN addresses and victim servers are left out.
+**What is in it.** The list combines several sources, among them the FBI, ONYPHE through offensive.agency, and Defensive Networks. Most addresses are servers with an exposed ARTEX, CyberStrikeAI, PentAGI or similar tool. For 499 addresses there is public information that they were seen in an attack. Honeypots, recognized CDN addresses and victim servers are left out.
 
 **What it is for and how it helps:**
 
@@ -109,7 +109,7 @@ None of these? Check a web server log on Linux:
 grep -wFf lista/aof-lista-cista.txt access.log
 ```
 
-After importing, check that the device shows about 15,748 addresses. Some devices limit the number of addresses. This file has only addresses, without lines marked `#`, because not every device skips them. The same list with the date, expiry and sources at the top is [`aof-lista.txt`](lista/aof-lista.txt). When to log first and when to block right away is covered in the [scenarios](#two-scenarios-when-to-log-and-when-to-block-right-away). An address on the list is not proof of an attack, and the list is valid until 10 January 2027.
+After importing, check that the device shows about 17,696 addresses. Some devices limit the number of addresses. This file has only addresses, without lines marked `#`, because not every device skips them. The same list with the date, expiry and sources at the top is [`aof-lista.txt`](lista/aof-lista.txt). When to log first and when to block right away is covered in the [scenarios](#two-scenarios-when-to-log-and-when-to-block-right-away). An address on the list is not proof of an attack, and the list is valid until 10 January 2027.
 
 <details>
 <summary><b>Import examples for Palo Alto, pfSense and OPNsense</b></summary>

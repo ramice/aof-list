@@ -76,9 +76,9 @@ Ostalo provjerite u CISA-inom katalogu ranjivosti koje se iskorištavaju. Od 1. 
 
 ## AOF lista: od nje je sve krenulo
 
-Ovaj vodič je nastao oko [AOF liste](README.md), besplatne liste od **15.748 IP adresa** povezane s ofanzivnim AI alatima. Jedan je fajl, bez registracije, i možete ga učitati u firewall koji već imate.
+Ovaj vodič je nastao oko [AOF liste](README.md), besplatne liste od **17.696 IP adresa** povezane s ofanzivnim AI alatima. Jedan je fajl, bez registracije, i možete ga učitati u firewall koji već imate.
 
-**Od čega se sastoji.** Lista spaja više izvora, među njima FBI, ONYPHE preko offensive.agency i Defensive Networks. Većina adresa su serveri na kojima je izložen ARTEX, CyberStrikeAI, PentAGI ili sličan alat. Za 482 adrese postoji javna informacija da su viđene u napadu. Honeypoti, prepoznate CDN adrese i serveri žrtava su izostavljeni.
+**Od čega se sastoji.** Lista spaja više izvora, među njima FBI, ONYPHE preko offensive.agency i Defensive Networks. Većina adresa su serveri na kojima je izložen ARTEX, CyberStrikeAI, PentAGI ili sličan alat. Za 499 adresa postoji javna informacija da su viđene u napadu. Honeypoti, prepoznate CDN adrese i serveri žrtava su izostavljeni.
 
 **Čemu služi i kako pomaže:**
 
@@ -109,7 +109,7 @@ Nemate ništa od toga? Provjerite log web servera na Linuxu:
 grep -wFf lista/aof-lista-cista.txt access.log
 ```
 
-Poslije uvoza provjerite da li uređaj prikazuje oko 15.748 adresa. Neki uređaji imaju ograničenje broja adresa. Ovaj fajl sadrži samo adrese, bez redova s oznakom `#`, jer ih ne preskače svaki uređaj. Ista lista s datumom, rokom i izvorima na početku je [`aof-lista.txt`](lista/aof-lista.txt). Kada prvo logovati, a kada odmah blokirati, piše u [scenarijima](#dva-scenarija-kada-logovati-a-kada-odmah-blokirati). Adresa na listi nije dokaz napada, a lista vrijedi do 10.1.2027.
+Poslije uvoza provjerite da li uređaj prikazuje oko 17.696 adresa. Neki uređaji imaju ograničenje broja adresa. Ovaj fajl sadrži samo adrese, bez redova s oznakom `#`, jer ih ne preskače svaki uređaj. Ista lista s datumom, rokom i izvorima na početku je [`aof-lista.txt`](lista/aof-lista.txt). Kada prvo logovati, a kada odmah blokirati, piše u [scenarijima](#dva-scenarija-kada-logovati-a-kada-odmah-blokirati). Adresa na listi nije dokaz napada, a lista vrijedi do 10.1.2027.
 
 <details>
 <summary><b>Primjeri uvoza za Palo Alto, pfSense i OPNsense</b></summary>

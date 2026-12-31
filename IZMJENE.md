@@ -4,12 +4,20 @@
 
 | Datum liste | Adresa | Dodano | Uklonjeno | Viđene u napadu | Za provjeru |
 |---|---:|---:|---:|---:|---:|
-| 31.12.2026. | 15.748 | 2.916 | 1.531 | 482 | 6.557 |
+| 31.12.2026, poslijepodne | 17.696 | 1.952 | 4 | 499 | 6.365 |
+| 31.12.2026, jutro | 15.748 | 2.916 | 1.531 | 482 | 6.557 |
 | 29.12.2026. | 14.363 | 5.969 | 3.051 | 444 | 1.629 |
 | 28.12.2026. | 11.445 | 716 | 228 | 442 | 2.067 |
 | 27.12.2026. | 10.957 | | | 161 | 1.274 |
 
-**31.12.2026.**
+**31.12.2026, poslijepodne**
+
+- Izvori su ponovo preuzeti. Novi su stopartex.com, ARTEX Intel i VulnCheck.
+- Najviše novih adresa ima podatak star do 14 dana iz ThreatBooka i stopartex.com.
+- Uklonjene su i dvije adrese koje su prepoznate kao izlazi Tor mreže.
+- Preporuke u vodiču i rok liste (10.1.2027) su isti.
+
+**31.12.2026, jutro**
 
 - Svi izvori koji su u međuvremenu objavili nove podatke su ponovo preuzeti. Uklonjene su adrese kojih više nema u svježim podacima ili su starije od 14 dana, osim onih viđenih u napadu.
 - Novi izvori su ThreatBook, C2IntelFeeds, Offensive AI Intelligence, artex-threat-intel i Secure Data Solutions.
@@ -43,12 +51,20 @@
 
 | List date | Addresses | Added | Removed | Seen in attacks | To check |
 |---|---:|---:|---:|---:|---:|
-| 31 Dec 2026 | 15,748 | 2,916 | 1,531 | 482 | 6,557 |
+| 31 Dec 2026, afternoon | 17,696 | 1,952 | 4 | 499 | 6,365 |
+| 31 Dec 2026, morning | 15,748 | 2,916 | 1,531 | 482 | 6,557 |
 | 29 Dec 2026 | 14,363 | 5,969 | 3,051 | 444 | 1,629 |
 | 28 Dec 2026 | 11,445 | 716 | 228 | 442 | 2,067 |
 | 27 Dec 2026 | 10,957 | | | 161 | 1,274 |
 
-**31 December 2026**
+**31 December 2026, afternoon**
+
+- The sources were downloaded again. New ones are stopartex.com, ARTEX Intel and VulnCheck.
+- Most of the new addresses have data up to 14 days old from ThreatBook and stopartex.com.
+- Two addresses recognized as Tor network exits were removed.
+- The recommendations in the guide and the expiry date (10 January 2027) are the same.
+
+**31 December 2026, morning**
 
 - All sources that have published new data since then were downloaded again. Addresses that are no longer in fresh data or are older than 14 days were removed, except those seen in attacks.
 - New sources: ThreatBook, C2IntelFeeds, Offensive AI Intelligence, artex-threat-intel and Secure Data Solutions.

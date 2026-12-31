@@ -12,7 +12,7 @@
 
 Ovdje su dvije stvari za one koji brane mrežu, a nemaju plaćen izvor podataka o prijetnjama:
 
-- **[AOF lista](lista/aof-lista.txt):** 15.748 IP adresa povezane s ofanzivnim AI alatima, iz više izvora, u jednom fajlu za vaš firewall. Besplatno i bez registracije.
+- **[AOF lista](lista/aof-lista.txt):** 17.696 IP adresa povezane s ofanzivnim AI alatima, iz više izvora, u jednom fajlu za vaš firewall. Besplatno i bez registracije.
 - **[Survival Guide](VODIC.md), cyber vodič:** šta uraditi danas, ove sedmice i u januaru, prema preporukama FBI-ja, CERT-EU-a, Microsofta, Googlea i drugih, sa linkom na izvor uz svaku.
 
 Uz listu možete:
@@ -27,7 +27,7 @@ Uz listu možete:
 
 Većina adresa su serveri na kojima je izložen neki AI alat za automatizovano penetracijsko testiranje, npr. ARTEX, CyberStrikeAI, PentAGI ili Cairn. Manji dio su adrese koje objavljeni izvještaji, npr. FBI-ja i Wiza, povezuju sa stvarnim napadima.
 
-**Osvježeno 31.12.2026:** dodano je 2.916, a uklonjeno 1.531 adresa u odnosu na verziju od 29.12. [Istorija izmjena](IZMJENE.md)
+**Osvježeno 31.12.2026:** drugo osvježavanje istog dana, dodano je 1.952, a uklonjeno 4 u odnosu na jutrošnju verziju. [Istorija izmjena](IZMJENE.md)
 
 > [!NOTE]
 > Ovo je moj privatni projekat. Radim ga u svoje ime i ne predstavlja stavove mog poslodavca, klijenata ni bilo koje organizacije. Kontakt: [LinkedIn](https://www.linkedin.com/in/eramic)
@@ -56,9 +56,9 @@ iptables -I OUTPUT -m set --match-set aof dst -j LOG --log-prefix "AOF-out "
 | Fajl | Sadržaj |
 |---|---|
 | [`VODIC.md`](VODIC.md) | vodič sa preporukama i izvorima, [engleska verzija](GUIDE.en.md) |
-| [`lista/aof-lista.txt`](lista/aof-lista.txt) | 15.748 adresa, jedna po redu, s datumom, rokom i izvorima na početku |
+| [`lista/aof-lista.txt`](lista/aof-lista.txt) | 17.696 adresa, jedna po redu, s datumom, rokom i izvorima na početku |
 | [`lista/aof-lista-cista.txt`](lista/aof-lista-cista.txt) | iste adrese bez redova s oznakom `#`, za automatsko preuzimanje na firewall |
-| [`lista/aof-lista.csv`](lista/aof-lista.csv) | iste adrese s datumom, a većina i s izvorom, plus 6.557 manje pouzdanih sa preporukom `provjeri` |
+| [`lista/aof-lista.csv`](lista/aof-lista.csv) | iste adrese s datumom, a većina i s izvorom, plus 6.365 manje pouzdanih sa preporukom `provjeri` |
 | [`lista/opsezi-provjeriti.txt`](lista/opsezi-provjeriti.txt) | 26 cijelih /24 opsega, odvojeno jer mogu zahvatiti tuđe servere |
 | [`IZMJENE.md`](IZMJENE.md) | istorija izmjena liste i vodiča |
 | [`licence/`](licence) | MIT licence izvora |
@@ -71,19 +71,22 @@ Većina podataka je iz javnih izvora. Spojio sam ih, filtrirao i skratio. Podatk
 
 | Izvor | Adresa | Podaci od | Licenca |
 |---|---:|---|---|
-| [offensive.agency](https://www.offensive.agency), data by ONYPHE, preko [dnevne kopije](https://github.com/jonathanhsong/AOF_IOCs) | 6.421 | 30.12.2026. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| [Defensive Networks ARTEX IOC Feed](https://github.com/Defensive-Networks/ARTEX_IOC_FEED) | 1.293 | 22.12.2026. | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
-| [Cipher Cortex, artex-iocs](https://github.com/CipherCortex/artex-iocs) | 919 | 30.12.2026. | [MIT](licence/CipherCortex-MIT.txt) |
+| [offensive.agency](https://www.offensive.agency), data by ONYPHE, preko [dnevne kopije](https://github.com/jonathanhsong/AOF_IOCs) | 6.423 | 30.12.2026. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Defensive Networks ARTEX IOC Feed](https://github.com/Defensive-Networks/ARTEX_IOC_FEED) | 1.347 | 22.12.2026. | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| [Cipher Cortex, artex-iocs](https://github.com/CipherCortex/artex-iocs) | 950 | 31.12.2026. | [MIT](licence/CipherCortex-MIT.txt) |
 | [ThreatDefence, agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) | 219 | 31.12.2026. | [MIT](licence/ThreatDefence-MIT.txt) |
 | Vlastita pretraga javnih izvora | 3.521 | 27.12.2026. | |
-| [ThreatBook, ARTEX feed](https://threatbook.io/hubfs/Feeds/ARTEX.txt) | 1.180 | 30.12.2026. | nije navedena |
-| [C2IntelFeeds](https://github.com/drb-ra/C2IntelFeeds) | 5.705 | 31.12.2026. | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| [Offensive AI Intelligence](https://github.com/fareedfauzi/offensive-ai-intel) | 6.978 | 30.12.2026. | [MIT](licence/OffensiveAIIntelligence-MIT.txt) |
+| [ThreatBook, ARTEX feed](https://threatbook.io/hubfs/Feeds/ARTEX.txt) | 3.268 | 31.12.2026. | nije navedena |
+| [C2IntelFeeds](https://github.com/drb-ra/C2IntelFeeds) | 5.762 | 31.12.2026. | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| [Offensive AI Intelligence](https://github.com/fareedfauzi/offensive-ai-intel) | 8.049 | 30.12.2026. | [MIT](licence/OffensiveAIIntelligence-MIT.txt) |
 | [artex-threat-intel](https://github.com/dale-sapalonah/artex-threat-intel) | 112 | 29.12.2026. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| [Secure Data Solutions, artex-hunting-pack](https://github.com/SecureDataSolutions/artex-hunting-pack) | 72 | 30.12.2026. | [MIT](licence/SecureDataSolutions-MIT.txt) |
+| [Secure Data Solutions, artex-hunting-pack](https://github.com/SecureDataSolutions/artex-hunting-pack) | 71 | 30.12.2026. | [MIT](licence/SecureDataSolutions-MIT.txt) |
+| [stopartex.com](https://stopartex.com/iocs) | 6.702 | 30.12.2026. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [ARTEX Intel](https://artexintel.com/iocs) | 37 | 31.12.2026. | nije navedena |
+| [VulnCheck](https://www.vulncheck.com/blog/hunting-for-artex) | 21 | 16.12.2026. | nije navedena |
 | [FBI IC3, PSA](https://www.ic3.gov/PSA/2026/PSA261205) | 102 | 5.12.2026. | nije navedena |
 
-Tabela prikazuje glavne izvore, pa se zbir ne poklapa s ukupnim brojem. Za 482 adrese postoji javna informacija da su viđene u napadu, prema objavljenim izvještajima, npr. FBI-ja i [Wiz Researcha](https://github.com/wiz-sec-public/wiz-research-iocs). Izvori nisu odobrili ovu listu niti stoje iza nje.
+Tabela prikazuje glavne izvore, pa se zbir ne poklapa s ukupnim brojem. Za 499 adresa postoji javna informacija da su viđene u napadu, prema objavljenim izvještajima, npr. FBI-ja i [Wiz Researcha](https://github.com/wiz-sec-public/wiz-research-iocs). Izvori nisu odobrili ovu listu niti stoje iza nje.
 
 **Izostavljeno:** adrese označene kao honeypot, CDN i dijeljene adrese koje su prepoznate, serveri žrtava i adrese koje traže ručnu provjeru, npr. obrazovne i državne ustanove.
 
