@@ -4,9 +4,18 @@
 
 | Datum liste | Adresa | Dodano | Uklonjeno | Viđene u napadu | Za provjeru |
 |---|---:|---:|---:|---:|---:|
+| 31.12.2026. | 15.748 | 2.916 | 1.531 | 482 | 6.557 |
 | 29.12.2026. | 14.363 | 5.969 | 3.051 | 444 | 1.629 |
 | 28.12.2026. | 11.445 | 716 | 228 | 442 | 2.067 |
 | 27.12.2026. | 10.957 | | | 161 | 1.274 |
+
+**31.12.2026.**
+
+- Svi izvori koji su u međuvremenu objavili nove podatke su ponovo preuzeti. Uklonjene su adrese kojih više nema u svježim podacima ili su starije od 14 dana, osim onih viđenih u napadu.
+- Novi izvori su ThreatBook, C2IntelFeeds, Offensive AI Intelligence, artex-threat-intel i Secure Data Solutions.
+- Nepotvrđeni podaci idu u listu za blokadu samo ako istu adresu ima još bar jedan izvor. Zato je i broj adresa za provjeru veći.
+- Preporuke u vodiču nisu mijenjane, samo brojke o listi.
+- Rok liste je ostao isti, 10.1.2027.
 
 **29.12.2026.**
 
@@ -34,9 +43,18 @@
 
 | List date | Addresses | Added | Removed | Seen in attacks | To check |
 |---|---:|---:|---:|---:|---:|
+| 31 Dec 2026 | 15,748 | 2,916 | 1,531 | 482 | 6,557 |
 | 29 Dec 2026 | 14,363 | 5,969 | 3,051 | 444 | 1,629 |
 | 28 Dec 2026 | 11,445 | 716 | 228 | 442 | 2,067 |
 | 27 Dec 2026 | 10,957 | | | 161 | 1,274 |
+
+**31 December 2026**
+
+- All sources that have published new data since then were downloaded again. Addresses that are no longer in fresh data or are older than 14 days were removed, except those seen in attacks.
+- New sources: ThreatBook, C2IntelFeeds, Offensive AI Intelligence, artex-threat-intel and Secure Data Solutions.
+- Unconfirmed data goes into the block list only when at least one more source has the same address. That is also why there are more addresses to check.
+- The recommendations in the guide have not changed, only the numbers about the list.
+- The expiry date has not changed: 10 January 2027.
 
 **29 December 2026**
 
