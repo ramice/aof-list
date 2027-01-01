@@ -4,14 +4,14 @@
 
 **Bosanski** | [English](GUIDE.en.md) | [Nazad na AOF listu](README.md)
 
-Stanje na dan 29.12.2026. Vodič je za male i srednje timove koji brane mrežu preko praznika i u januaru. Preporuke su iz objava agencija i istraživača, a izvor stoji uz svaku. Izbor i redoslijed su moji.
+Stanje na dan 1.1.2027. Vodič je za male i srednje timove koji brane mrežu preko praznika i u januaru. Preporuke su iz objava agencija i istraživača, a izvor stoji uz svaku. Izbor i redoslijed su moji. Savjeti za GeoIP blokadu i dio [Šta dalje](#šta-dalje-moj-pogled-na-2027) su moje mišljenje.
 
 > [!CAUTION]
 > Sumnjate da je napad u toku? Idite odmah na [scenarij 2](#scenarij-2-sumnjate-da-ste-pod-napadom).
 
 ![Plan u tri koraka: danas, ove sedmice i u januaru](assets/plan-bs.svg)
 
-**Sadržaj:** [Danas](#danas) | [Ove sedmice](#ove-sedmice) | [U januaru](#u-januaru) | [AOF lista](#aof-lista-od-nje-je-sve-krenulo) | [Dva scenarija](#dva-scenarija-kada-logovati-a-kada-odmah-blokirati) | [Gdje prijaviti](#gdje-prijaviti) | [Izvori](#izvori)
+**Sadržaj:** [Pregled po zemljama](#pregled-po-kontinentima-i-zemljama) | [Danas](#danas) | [Ove sedmice](#ove-sedmice) | [U januaru](#u-januaru) | [Šta dalje](#šta-dalje-moj-pogled-na-2027) | [AOF lista](#aof-lista-od-nje-je-sve-krenulo) | [Dva scenarija](#dva-scenarija-kada-logovati-a-kada-odmah-blokirati) | [Gdje prijaviti](#gdje-prijaviti) | [Izvori](#izvori)
 
 ## Šta se dešava
 
@@ -21,14 +21,73 @@ Vrijeme za zakrpe je zato kraće. Microsoft je 8.12. objavio zakrpu za NemesIIS,
 
 ![Vremenska linija NemesIIS-a: zakrpa 8.12, prvi pokušaj zloupotrebe narednog jutra, zatim web shell na 81 serveru za manje od 13 sati](assets/brzina-bs.svg)
 
-Napadi su potvrđeni i u Hrvatskoj. Hrvatski NCSC-HR potvrdio je u 2026. niz napada AI agenata na ciljeve u javnom i finansijskom sektoru i IKT uslugama ([Bug.hr][bughr]).
+Napadi su potvrđeni i u Hrvatskoj. Hrvatski NCSC-HR potvrdio je u 2026. niz napada AI agenata na ciljeve u javnom i finansijskom sektoru i IKT uslugama ([Bug.hr][bughr]). ENISA, mreža evropskih CSIRT-ova i Europol su 18.12. zajednički saopštili da su ovakvi alati već korišteni u EU i da više država članica rješava takve incidente ([pregled CSA][csa]).
+
+## Pregled po kontinentima i zemljama
+
+Stanje na dan 1.1.2027. Brojke o metama i o adresama dolaze iz različitih podataka, pa ih ne treba direktno porediti.
+
+![Objavljeni napadi po kontinentima: Evropa 122, Azija 107, Sjeverna Amerika 101, Južna Amerika 17, Okeanija 12, Afrika 6. Najviše adresa viđenih u napadu je u SAD-u, 117, i u Hongkongu, 72](assets/pregled-bs.svg)
+
+### Gdje su mete
+
+[stopartex.com][stopartex] je od jula do 31.12.2026. popisao 483 napada povezana s ARTEX-om i drugim AI alatima. Za 350 je navedena država.
+
+| Kontinent | Objavljenih napada | Od toga ARTEX, potvrđen ili pod sumnjom | Objavljeno u decembru | Najviše |
+|---|---:|---:|---:|---|
+| Evropa | 122 | 27 | 80 | Njemačka 17, Švicarska 15, Francuska 13 |
+| Azija | 107 | 28 | 56 | Južna Koreja 33, Tajvan 17, Indija 14 |
+| Sjeverna Amerika | 101 | 32 | 65 | SAD 89, Kanada 12 |
+| Južna Amerika | 17 | 5 | 6 | Brazil 13, Argentina 2, Kolumbija 2 |
+| Okeanija | 12 | 1 | 6 | Australija 10, Novi Zeland 3 |
+| Afrika | 6 | 2 | 6 | Nigerija 2, Južna Afrika 2 |
+
+Jedan napad može pogoditi više država, pa je zbir veći od 350. U Evropi je najviše napada na tehnološke firme, a u Aziji na finansijski sektor. Iz regiona su na popisu Hrvatska sa dva napada i Slovenija s jednim. To što neke države nema ne znači da napada tamo nije bilo.
+
+Dva primjera: portugalski centar za cyber sigurnost (CNCS) naveo je 40 incidenata s ARTEX-om do prve sedmice decembra ([SAPO Tek][sapo]). Na Tajvanu je napadnuto najmanje 60 vladinih stranica u roku od 48 sati od objave ranjivosti NemesIIS ([Liberty Times][ltn]).
+
+Popis ima samo napade koji su javno objavljeni, pa su zemlje koje o tome više objavljuju vjerovatno zastupljenije. Neki napadi su blokirani, a kod dijela se upotreba AI alata samo sumnja.
+
+### Top 10 zemalja iz kojih dolaze napadi
+
+Redoslijed je prema 502 adrese s liste koje su viđene u napadu. Na ovih deset zemalja otpada 72% tih adresa.
+
+| | Zemlja | Adresa viđenih u napadu | Adresa na cijeloj listi |
+|---:|---|---:|---:|
+| 1 | SAD | 117 | 4.712 |
+| 2 | Hongkong | 72 | 2.989 |
+| 3 | Nizozemska | 27 | 733 |
+| 4 | Češka | 27 | 40 |
+| 5 | Singapur | 24 | 1.136 |
+| 6 | Brazil | 23 | 187 |
+| 7 | Njemačka | 21 | 1.091 |
+| 8 | Tajvan | 19 | 91 |
+| 9 | Japan | 17 | 958 |
+| 10 | Kanada | 14 | 244 |
+
+> [!NOTE]
+> Tabela pokazuje gdje je server, a ne ko je napadač. Napadači iznajmljuju servere i koriste proxy u drugim zemljama, pa ovo nije dokaz da napad dolazi od te države ili njenih građana.
+
+Broj adresa nije isto što i broj napada. Svih 27 čeških adresa je, na primjer, sa jednog FBI-jevog spiska. Lokacije su iz baze [DB-IP](https://db-ip.com) (IP Geolocation by DB-IP, jun 2026) i približne su. Za Hongkong baza daje 2.989 adresa na cijeloj listi, a podaci iz registra mreža 2.047. Razlike na dnu tabele su male, pa se redoslijed može promijeniti već sa narednim izvještajem.
+
+### Ako planirate GeoIP blokadu
+
+Uzmite u obzir i ove podatke:
+
+- **Blokada nekoliko zemalja pokriva samo dio adresa.** Kina i Hongkong zajedno imaju 85 od 502 adrese viđene u napadu, oko 17%. Najviše ih je u SAD-u, 117, a tu zemlju većina firmi teško može blokirati zbog cloud servisa i ažuriranja.
+- **Napadač može promijeniti zemlju.** Dovoljan mu je drugi server ili proxy, pa GeoIP koristite uz [AOF listu](README.md), zakrpe i MFA.
+- **Lakše je dozvoliti nego zabraniti.** Za VPN, admin panele i portale koje koriste samo vaši ljudi dozvolite zemlje iz kojih se zaista prijavljuju, a ostale blokirajte.
+- **Prvo logujte.** Provjerite da blokada ne bi zahvatila klijente, dobavljače, zaposlene na putu, cloud servise i ažuriranja.
+- **GeoIP baze griješe.** Redovno ih ažurirajte i ostavite način da brzo dodate izuzetak.
+
+Ovo su moje preporuke na osnovu podataka iznad. Ograničenje pristupa po državi je i u [prvom koraku](#danas).
 
 ## Danas
 
 1. **Isključite s interneta ono što vam preko praznika ne treba.** Admin paneli za firewall, VPN, hypervisor, backup i cloud ne smiju biti javno dostupni. Sistemima koji moraju ostati dostupni ograničite pristup po državi ili IP adresi. ([CERT-EU][certeu], [FBI][fbi], [Australija][au], [Švicarska][ch-praznici])
 2. **Zakrpite sisteme koji su dostupni s interneta.** CERT-EU traži da to bude po mogućnosti u roku od jednog dana od objave zakrpe, a švicarski NCSC za kritične ranjivosti odmah ili najkasnije za 24 sata. Ako ne možete zakrpiti, ograničite pristup ili ugasite sistem. ([CERT-EU][certeu], [Švicarska][ch])
 3. **Prvo provjerite IIS i Exchange**, ako ih imate. Koraci su [ispod](#prvo-provjerite-ova-dva-sistema).
-4. **Odredite ko je dežuran i šta smije sam uraditi.** Dežurni treba unaprijed imati ovlaštenje da instalira hitnu zakrpu, izoluje ili ugasi sistem, opozove pristupne podatke i pozove pomoć. ([CERT-EU][certeu])
+4. **Odredite ko je dežuran i šta smije sam uraditi.** Dežurni treba unaprijed imati ovlaštenje da instalira hitnu zakrpu, izoluje ili ugasi sistem, opozove pristupne podatke i pozove pomoć. CISA traži da takve mjere budu unaprijed odobrene i isprobane. ([CERT-EU][certeu], [CISA][cisa])
 5. **Uklonite početne lozinke i neaktivne naloge.** ([CERT-EU][certeu])
 6. **Provjerite da se logovi zaista prikupljaju:** prijave, administratorske radnje, web serveri i firewall. Microsoft upozorava da prazan rezultat pretrage malo znači ako se logovi ne prikupljaju. ([Microsoft][ms])
 7. **Učitajte [AOF listu](README.md) i prvo samo logujte.** Ako sumnjate da je napad već u toku, blokirajte odmah, prema [scenariju 2](#scenarij-2-sumnjate-da-ste-pod-napadom). To je jedan od najbržih koraka na ovom spisku, a načini uvoza su [ispod](#aof-lista-od-nje-je-sve-krenulo). Koristite je uz ostale korake: Wiz i britanski NCSC upozoravaju da napadači mijenjaju adrese preko proxyja, pa sama blokada po IP adresi ima ograničen učinak. ([Wiz][wiz], [NCSC UK][uk])
@@ -44,11 +103,19 @@ Napadi su potvrđeni i u Hrvatskoj. Hrvatski NCSC-HR potvrdio je u 2026. niz nap
 5. Potražite nepoznate ASPX fajlove i neobične procese koje pokreće `w3wp.exe`.
 6. Provjerite tragove crva koji se širi preko ove ranjivosti: fajl `iis.exe`, zakazane zadatke `WinDefUpd` i `WinDefUpdBoot`, izuzetke u Defenderu koje niste vi dodali i skeniranje interneta sa servera. Zakrpa ne uklanja crva koji je već na serveru. ([Microsoft][ms-iis])
 
+Adrese i fajlove iz NemesIIS napada objavili su [Sophos][sophosioc], [Bitdefender][bitioc] i [Huntress][huntioc]. Nisu dio AOF liste, jer za njih nije navedena veza s AI alatima, pa ih pretražite posebno.
+
 Za Windows Server 2012 i 2012 R2 Qualys navodi da su pogođeni i da zakrpa nije navedena. ([Qualys][qualys], [Unit 42][unit42], [Infrawatch][infrawatch])
 
 **Exchange Server (CVE-2026-145693).** Napad ide preko posebno pripremljenog maila koji korisnik otvori u Outlooku na webu. Microsoftova objava, zadnji put mijenjana 10.12., kaže da trajna zakrpa još nije izašla. Za Exchange SE provjerite da li je Emergency Mitigation Service primijenio privremenu zaštitu, a na serverima bez interneta pokrenite EOMT skriptu. Exchange 2016 i 2019 više nemaju podršku i Microsoft ih opisuje kao trajno ranjive. Exchange Online nije pogođen. ([Microsoft][exchange])
 
-Ostalo provjerite u CISA-inom katalogu ranjivosti koje se iskorištavaju. Od 1. do 29.12. dodane su 64, između ostalog za Cisco ASA i FTD, Fortinet, F5 BIG-IP, VMware vCenter, Veeam, Drupal i Mitel MiCollab. ([CISA KEV][kev])
+**Dodano u CISA katalog 30. i 31.12.** Ako imate neki od ovih sistema, provjerite ga odmah:
+
+- **VMware vCenter (CVE-2026-149566).** Broadcom navodi ispravke 8.0 U3n, 9.0.2.0400 i 9.1.2.0100. Druge zaobilazne zaštite nema. ([Broadcom][vcenter])
+- **Trellix HX (CVE-2026-13403, CVE-2026-107101 i CVE-2026-107105).** Trellix je objavio pakete i hotfixe prema verziji. ([Trellix][trellix])
+- **HaloPSA (CVE-2026-160777).** CISA navodi da napadač bez prijave može doći do administratorskog pristupa. ([CISA KEV][kev])
+
+Ostalo provjerite u CISA-inom katalogu ranjivosti koje se iskorištavaju. U decembru su dodane 73, između ostalog za Cisco ASA i FTD, Fortinet, F5 BIG-IP, VMware vCenter, Veeam, Drupal i Mitel MiCollab. ([CISA KEV][kev])
 
 ## Ove sedmice
 
@@ -74,11 +141,115 @@ Ostalo provjerite u CISA-inom katalogu ranjivosti koje se iskorištavaju. Od 1. 
 8. **Popravljajte i nalaze niskog rizika**, jer ih ovi alati povezuju u ozbiljan napad. ([CERT-EU][certeu-artex])
 9. **Dogovorite uslove s dobavljačima:** brzo zakrpljivanje, MFA i obavještenje o incidentu. ([CERT-EU][certeu])
 
+## Šta dalje: moj pogled na 2027.
+
+Dovde je vodič o tome šta uraditi sada. Ovaj dio je moje mišljenje o sigurnosti AI-a i o tome kako organizacije trebaju prilagoditi strategiju. Izvori za činjenice su na [kraju vodiča](#izvori).
+
+### Ko garantuje da je AI siguran?
+
+Svi znamo da AI modeli imaju ograničenja koja ih trebaju zadržati na sigurnim radnjama. Dobro je da postoje, jer otežavaju zloupotrebu. Napadi iz 2026. ipak pokazuju da se na njih ne možemo osloniti.
+
+ARTEX je objavljen u julu 2026. kao alat za ovlašteno penetracijsko testiranje. Autor ga je u oktobru povukao nakon izvještaja o zloupotrebi, ali su kopije ostale u opticaju. Test i napad su tehnički vrlo sličan posao. Razlikuje ih saglasnost vlasnika sistema, a nju ARTEX ne provjerava. Njegova uputstva AI agentima unaprijed kažu da rade na ovlaštenom testu.
+
+Napadačima za to nije bio nužan necenzurisan model. Na njihovim serverima su najčešći javno dostupni modeli, koji slabo ili nikako ne odbijaju zadatak kad je predstavljen kao penetracijski test. Ko želi, može uključiti i model kojem su ograničenja uklonjena.
+
+Zato mislim ovo:
+
+> **Ograničenja bira onaj ko upravlja AI-jem. Kad njime upravlja napadač, na njih ne smijemo računati.**
+
+### A rojevi dronova?
+
+Šta nam garantuje da nas sutra neće napasti roj dronova koji vodi AI bez ograničenja? Garancije nema, a dijelovi tog scenarija već postoje.
+
+Već su objavljeni primjeri borbene upotrebe roja dronova i drona koji je, prema izvještajima, sam izabrao metu. Tehnika u tim dronovima je drugačija od one u ARTEX-u. Pitanje je isto: ko postavlja granicu i ko odgovara kad je AI pređe?
+
+Međunarodno humanitarno pravo važi i za takvo oružje, ali poseban obavezujući ugovor o autonomnom oružju ne postoji. Države su se u novembru dogovorile da na pravilima rade još dvije godine, bez odluke da li će ona biti obavezujuća. Evropski AI Act ne važi za sisteme koji služe isključivo vojsci, odbrani ili nacionalnoj sigurnosti. Ni potpuna zabrana ne bi bila garancija, jer napadač ne mora poštovati zakon.
+
+Organizacija na to ne može mnogo uticati. Može odlučiti šta će zaustaviti AI koji ništa ne odbija.
+
+### Kako prilagoditi strategiju
+
+Napadačev AI neće ništa odbiti i neće se umoriti. Zato bih strategiju za 2027. sveo na tri koraka koji pomažu bez obzira na to koji AI napada. Rokovi i podjela posla ispod su moj prijedlog, pa ih prilagodite svojoj organizaciji.
+
+![Strategija za 2027 u tri koraka: smanjite šta AI vidi, reagujte bez čekanja i računajte da će neko ući](assets/dalje-bs.svg)
+
+Napad obično ima četiri faze, a svaki korak prekida barem jednu. Ako prvi korak zakaže, ostaju druga dva.
+
+![Četiri faze napada i gdje ga prekidate. Traži: ugasite ono što ne treba biti na internetu, korak 1. Ulazi: zakrpa i MFA, korak 1. Širi se: automatska izolacija i odvojene mreže, koraci 2 i 3. Pravi štetu: prekid sesije i odvojena kopija, koraci 2 i 3](assets/napad-bs.svg)
+
+#### Korak 1: Smanjite šta AI vidi
+
+AI pretražuje sve što je javno dostupno, pa je svaki zaboravljeni sistem prilika za njega. Za svaki sistem postavite isto pitanje:
+
+![Mora li ovaj sistem biti na internetu? Ako ne treba nikome, ugasite ga. Ako treba samo našim ljudima, sklonite ga iza VPN-a. Ako treba svima, ostavite ga i čuvajte. Sistem bez vlasnika dobija rok od 7 dana, pa se isključuje](assets/korak1-bs.svg)
+
+1. Napravite popis svega što je vidljivo s interneta: domene, IP adrese, portali, API-ji i cloud servisi. Skenirajte svoje adrese izvana i uporedite nalaz s popisom.
+2. Svakom sistemu upišite vlasnika i razlog zbog kojeg je javan.
+3. Odlučite prema slici iznad. Prvo idu admin paneli, udaljeni pristup i stari portali.
+4. Za ono što ostaje odredite rok za zakrpe: 24 sata za kritične ranjivosti i one koje se već koriste u napadima, 14 dana za ostale. Ako rok ne možete ispuniti, sistem se do zakrpe sklanja s interneta.
+5. Skeniranje ponovite svake sedmice, jer se novi servisi pojavljuju i bez najave.
+
+| | |
+|---|---|
+| **Ko vodi** | Osoba zadužena za mrežu ili infrastrukturu, uz vlasnike sistema |
+| **Gotovo je kad** | Vanjsko skeniranje ne nađe ništa čega nema na popisu |
+| **Česta greška** | Panel se skloni iza VPN-a, a VPN ostane bez zakrpe i MFA. I VPN je javno dostupan. |
+
+#### Korak 2: Reagujte bez čekanja
+
+AI može napredovati za nekoliko minuta, a čovjek za to vrijeme često ne stigne ni pročitati upozorenje. Zato se prva reakcija odobrava unaprijed i izvršava automatski. Čovjek zatim provjerava i vraća pristup ako je uzbuna bila lažna.
+
+![Četiri signala i automatska reakcija. Nalog: mnogo neuspjelih prijava pa uspješna, nalog se zaključava. Server: web server pokreće shell ili dobija nov skript fajl, odvaja se od mreže. Ključ: koristi se s nepoznate mreže, opoziva se. Podaci: nalog preuzima mnogo više nego inače, sesija se prekida](assets/korak2-bs.svg)
+
+1. Provjerite da logovi za ova četiri signala zaista stižu. Bez njih automatika nema na šta reagovati.
+2. Dvije sedmice pustite samo alarm. Zapišite svaku lažnu uzbunu i podesite prag.
+3. Uključujte jednu po jednu reakciju, počevši od naloga, jer se zaključavanje najlakše poništi.
+4. Napišite izuzetke. Sistem čije gašenje može ugroziti ljude ili prekinuti osnovni rad ne isključuje se sam, nego alarm odmah ide dežurnom.
+5. Ostavite rezervni administratorski nalog koji automatika ne može zaključati. Čuvajte ga odvojeno i postavite alarm na svaku prijavu s njim.
+6. Uvježbajte vraćanje. Dežurni treba znati kako za nekoliko minuta otključati pogrešno zaključan nalog.
+
+| | |
+|---|---|
+| **Ko vodi** | Osoba zadužena za nadzor sigurnosti, a reakcije i izuzetke potpisuje vlasnik sistema |
+| **Gotovo je kad** | Probni nalog se zaključa sam, i noću i vikendom |
+| **Česta greška** | Sve se uključi odjednom. Poslije prve velike lažne uzbune neko ugasi cijelu automatiku. |
+
+#### Korak 3: Računajte da će neko ući
+
+Cilj je da napadač koji preuzme jedan server ostane na njemu. Zato između dijelova mreže postoje samo veze koje su potrebne, a sve ostalo je zatvoreno.
+
+![Odvojene mreže. S interneta se do javnih servera dolazi samo preko potrebnih portova. Javni serveri imaju jednu određenu vezu prema kritičnim sistemima i ne smiju otvoriti vezu prema računarima zaposlenih. Kritični sistemi mogu upisati kopiju, ali je ne mogu obrisati. Administratori koriste poseban računar i nalog](assets/korak3-bs.svg)
+
+1. Izdvojite najviše deset sistema bez kojih organizacija ne može raditi. Od njih počnite.
+2. Javne servere stavite u poseban dio mreže. Prema kritičnim sistemima ostavite samo vezu koja im treba, a izlaz na internet svedite na potrebne adrese.
+3. Za administraciju koristite poseban nalog i poseban računar, na kojem se ne čita mail.
+4. Jednu kopiju držite van mreže. Nalog iz produkcije ne smije imati pravo da briše kopije.
+5. Svaka tri mjeseca vratite jedan kritičan sistem iz kopije i izmjerite koliko traje. To vrijeme uporedite s onim koliko organizacija može izdržati bez njega.
+6. Napišite kako radite jedan dan bez struje, interneta ili zgrade. Taj plan vrijedi za cyber napad, kvar i fizički napad, npr. dronom.
+
+| | |
+|---|---|
+| **Ko vodi** | Osoba zadužena za infrastrukturu, uz vlasnike kritičnih sistema |
+| **Gotovo je kad** | Tester kojem date pristup javnom serveru ne može doći do administratorskog naloga ni do kopije |
+| **Česta greška** | Kopija postoji, ali je niko nije probao vratiti ili je dostupna s istim nalogom kao i produkcija. |
+
+#### Prvih 90 dana
+
+Ako sumnjate da je napad već u toku, prvo idite na [scenarij 2](#scenarij-2-sumnjate-da-ste-pod-napadom). Hitne mjere iz dijela [Danas](#danas) ne čekaju ovaj plan.
+
+![Plan za prvih 90 dana. Dani 1 do 30: popis, vlasnici, gašenje suvišnog i sklanjanje admin panela. Dani 31 do 60: četiri signala, dvije sedmice alarma, zatim automatska izolacija i vježba vraćanja pristupa. Dani 61 do 90: odvajanje javnih servera, kopija van mreže, vraćanje jednog sistema i probni napad iznutra](assets/plan90-bs.svg)
+
+Mali tim ne mora sve uraditi odjednom. Ako imate vremena samo za tri stvari, uradite ove: sklonite admin panele s interneta, uključite automatsko zaključavanje naloga i vratite jedan sistem iz kopije.
+
+Za početak 2027. postavite sebi jedno pitanje:
+
+> Ako nas sutra napadne AI koji ništa ne odbija, šta će ga zaustaviti?
+
 ## AOF lista: od nje je sve krenulo
 
-Ovaj vodič je nastao oko [AOF liste](README.md), besplatne liste od **17.895 IP adresa** povezane s ofanzivnim AI alatima. Jedan je fajl, bez registracije, i možete ga učitati u firewall koji već imate.
+Ovaj vodič je nastao oko [AOF liste](README.md), besplatne liste od **18.560 IP adresa** povezane s ofanzivnim AI alatima. Jedan je fajl, bez registracije, i možete ga učitati u firewall koji već imate.
 
-**Od čega se sastoji.** Lista spaja više izvora, među njima FBI, ONYPHE preko offensive.agency i Defensive Networks. Većina adresa su serveri na kojima je izložen ARTEX, CyberStrikeAI, PentAGI ili sličan alat. Za 499 adresa postoji javna informacija da su viđene u napadu. Honeypoti, prepoznate CDN adrese i serveri žrtava su izostavljeni.
+**Od čega se sastoji.** Lista spaja više izvora, među njima FBI, ONYPHE preko offensive.agency i Defensive Networks. Većina adresa su serveri na kojima je izložen ARTEX, CyberStrikeAI, PentAGI ili sličan alat. Za 502 adrese postoji javna informacija da su viđene u napadu. Honeypoti, prepoznate CDN adrese i serveri žrtava su izostavljeni.
 
 **Čemu služi i kako pomaže:**
 
@@ -109,7 +280,7 @@ Nemate ništa od toga? Provjerite log web servera na Linuxu:
 grep -wFf lista/aof-lista-cista.txt access.log
 ```
 
-Poslije uvoza provjerite da li uređaj prikazuje oko 17.895 adresa. Neki uređaji imaju ograničenje broja adresa. Ovaj fajl sadrži samo adrese, bez redova s oznakom `#`, jer ih ne preskače svaki uređaj. Ista lista s datumom, rokom i izvorima na početku je [`aof-lista.txt`](lista/aof-lista.txt). Kada prvo logovati, a kada odmah blokirati, piše u [scenarijima](#dva-scenarija-kada-logovati-a-kada-odmah-blokirati). Adresa na listi nije dokaz napada, a lista vrijedi do 10.1.2027.
+Poslije uvoza provjerite da li uređaj prikazuje oko 18.560 adresa. Neki uređaji imaju ograničenje broja adresa. Ovaj fajl sadrži samo adrese, bez redova s oznakom `#`, jer ih ne preskače svaki uređaj. Ista lista s datumom, rokom i izvorima na početku je [`aof-lista.txt`](lista/aof-lista.txt). Kada prvo logovati, a kada odmah blokirati, piše u [scenarijima](#dva-scenarija-kada-logovati-a-kada-odmah-blokirati). Adresa na listi nije dokaz napada, a lista vrijedi do 11.1.2027.
 
 <details>
 <summary><b>Primjeri uvoza za Palo Alto, pfSense i OPNsense</b></summary>
@@ -197,7 +368,12 @@ Ako vaša organizacija ima zakonsku obavezu prijave, provjerite rok i nadležni 
 | [EU CSIRTs Network: upozorenja članica o AI napadima][cnw], za dodatno čitanje | 16.12.2026. |
 | [Australija, cyber.gov.au: iskustva s AI alatima][au] | nije naveden |
 | [Kanadski centar za cyber sigurnost][ca] | izmijenjeno 21.11.2026. |
-| [CISA KEV katalog][kev] | verzija od 29.12.2026. |
+| [CISA KEV katalog][kev] | verzija od 31.12.2026. |
+| [CISA: odbrana od AOF alata][cisa] | 1.12.2026. |
+| [Broadcom o vCenteru][vcenter] | nije naveden |
+| [Trellix o HX uređajima][trellix] | 14.12.2026., izmijenjeno 16.12. |
+| [stopartex.com: popis napada][stopartex] | 31.12.2026. |
+| [CSA o zajedničkoj izjavi ENISA-e, CSIRT-ova i Europola][csa] | izjava od 18.12.2026. |
 | [Microsoft o ARTEX-u][ms] | 25.11.2026., izmijenjeno 15.12. |
 | [Microsoft o Exchangeu][exchange] | izmijenjeno 10.12.2026. |
 | [Google i Mandiant][google] | 30.10.2026. |
@@ -209,6 +385,9 @@ Ako vaša organizacija ima zakonsku obavezu prijave, provjerite rok i nadležni 
 | [Microsoft o NemesIIS-u i crvu][ms-iis] | 11.12.2026., dopunjeno 15.12. |
 | [Singapur, CSA i policija: upozorenje o AI napadima][sg], za dodatno čitanje | 27.12.2026. |
 | [Help Net Security o Cairnu][helpnet] | 12.11.2026. |
+| [Elastic o ARTEX-u: dozvole i ograničenja][elastic] | 13.11.2026. |
+| [Diplo o pregovorima o autonomnom oružju][ccw] | novembar 2026. |
+| [EU AI Act, član 2][aiact] | nije naveden |
 
 Preporuke su prepričane i skraćene. Za tačan tekst otvorite izvor. Navedene organizacije nisu odobrile ovaj vodič niti stoje iza njega.
 
@@ -228,6 +407,9 @@ Preporuke su prepričane i skraćene. Za tačan tekst otvorite izvor. Navedene o
 
 Tekst vodiča je pod licencom [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), kao i lista. To se ne odnosi na tuđe sadržaje na koje vode linkovi. Uslovi i izvori liste su [u README-u](README.md#licenca).
 
+[elastic]: https://www.elastic.co/jp/security-labs/threat-command/agentic-offensive-frameworks-detection-artex
+[ccw]: https://www.diplomacy.edu/updates/ccw-review-conference-autonomous-weapons-mandate/
+[aiact]: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2
 [fbi]: https://www.ic3.gov/PSA/2026/PSA261205
 [fbi-artex]: https://www.ic3.gov/CSA/2026/261113.pdf
 [certeu]: https://cert.europa.eu/blog/close-the-doors-before-the-break
@@ -247,6 +429,16 @@ Tekst vodiča je pod licencom [CC BY-NC 4.0](https://creativecommons.org/license
 [sg]: https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/
 [exchange]: https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588
 [kev]: https://github.com/cisagov/kev-data
+[vcenter]: https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937
+[trellix]: https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/
+[cisa]: https://content.govdelivery.com/accounts/USDHSCISA/bulletins/434989d
+[csa]: https://labs.cloudsecurityalliance.org/research/csa-research-note-enisa-csirts-europol-joint-statement-20261/
+[stopartex]: https://stopartex.com/attacks
+[sapo]: https://tek.sapo.pt/noticias/computadores/artigos/portugal-ja-registou-40-incidentes-de-seguranca-ligados-a-ferramenta-de-ataques-autonomos-com-ia/
+[ltn]: https://ai.ltn.com.tw/article/breakingnews/5671744
+[sophosioc]: https://github.com/sophoslabs/IoCs/blob/master/NemesIIS_IOCs_Dec2026.csv
+[bitioc]: https://github.com/bitdefender/malware-ioc/blob/master/2026_12-nemesiis-iocs.csv
+[huntioc]: https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv
 [helpnet]: https://www.helpnetsecurity.com/2026/11/12/cairn-autonomous-ai-cyberattacks/
 [hr]: https://cert.hr/prijava-incidenta/prijava-kibernetickog-incidenta/
 [rs]: https://www.cert.rs/files/shares/Uputstvo%20za%20prijavu%20incidenta.pdf

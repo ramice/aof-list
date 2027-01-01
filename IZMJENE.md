@@ -4,12 +4,24 @@
 
 | Datum liste | Adresa | Dodano | Uklonjeno | Viđene u napadu | Za provjeru |
 |---|---:|---:|---:|---:|---:|
+| 1.1.2027. | 18.560 | 1.489 | 824 | 502 | 6.285 |
 | 31.12.2026, treće osvježavanje | 17.895 | 269 | 70 | 499 | 6.285 |
 | 31.12.2026, poslijepodne | 17.696 | 1.952 | 4 | 499 | 6.365 |
 | 31.12.2026, jutro | 15.748 | 2.916 | 1.531 | 482 | 6.557 |
 | 29.12.2026. | 14.363 | 5.969 | 3.051 | 444 | 1.629 |
 | 28.12.2026. | 11.445 | 716 | 228 | 442 | 2.067 |
 | 27.12.2026. | 10.957 | | | 161 | 1.274 |
+
+**1.1.2027.**
+
+- Novi izvor je ThreatFox (abuse.ch), preuzet preko javnog feeda ioc.waqasobeidy.com.
+- Ostali izvori su ponovo preuzeti. Nove podatke imaju ThreatBook, stopartex.com, C2IntelFeeds, Offensive AI Intelligence i CSIRT Italia.
+- Dodane su i tri adrese iz izvještaja Arctic Wolfa, SOCRadara i NorForgea.
+- Uklonjene su adrese koje su stare ili više nemaju dovoljno svježih potvrda.
+- Lista važi do 11.1.2027.
+- Vodič ima novi [pregled po kontinentima i zemljama](VODIC.md#pregled-po-kontinentima-i-zemljama), sa savjetima za GeoIP blokadu.
+- Dodan je dio [Šta dalje](VODIC.md#šta-dalje-moj-pogled-na-2027), moj pogled na sigurnost AI-a i strategija za 2027. u tri koraka, s planom za prvih 90 dana.
+- U vodič su dodani vCenter, Trellix HX i HaloPSA iz CISA kataloga, CISA preporuka o AOF alatima i popisi adresa iz NemesIIS napada.
 
 **31.12.2026, treće osvježavanje**
 
@@ -59,12 +71,24 @@
 
 | List date | Addresses | Added | Removed | Seen in attacks | To check |
 |---|---:|---:|---:|---:|---:|
+| 1 Jan 2027 | 18,560 | 1,489 | 824 | 502 | 6,285 |
 | 31 Dec 2026, third refresh | 17,895 | 269 | 70 | 499 | 6,285 |
 | 31 Dec 2026, afternoon | 17,696 | 1,952 | 4 | 499 | 6,365 |
 | 31 Dec 2026, morning | 15,748 | 2,916 | 1,531 | 482 | 6,557 |
 | 29 Dec 2026 | 14,363 | 5,969 | 3,051 | 444 | 1,629 |
 | 28 Dec 2026 | 11,445 | 716 | 228 | 442 | 2,067 |
 | 27 Dec 2026 | 10,957 | | | 161 | 1,274 |
+
+**1 January 2027**
+
+- ThreatFox (abuse.ch) is a new source, downloaded through the public feed ioc.waqasobeidy.com.
+- The other sources were downloaded again. ThreatBook, stopartex.com, C2IntelFeeds, Offensive AI Intelligence and CSIRT Italia have new data.
+- Three addresses from reports by Arctic Wolf, SOCRadar and NorForge were also added.
+- Addresses that are old or no longer have enough recent confirmation were removed.
+- The list is valid until 11 January 2027.
+- The guide has a new [overview by continent and country](GUIDE.en.md#overview-by-continent-and-country), with advice on GeoIP blocking.
+- A [What's next](GUIDE.en.md#whats-next-my-view-of-2027) part was added, my view of AI safety and a three-step strategy for 2027, with a plan for the first 90 days.
+- vCenter, Trellix HX and HaloPSA from the CISA catalog, CISA advice on AOF tools and address lists from NemesIIS attacks were added to the guide.
 
 **31 December 2026, third refresh**
 

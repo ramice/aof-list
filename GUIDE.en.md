@@ -4,14 +4,14 @@
 
 [Bosanski](VODIC.md) | **English** | [Back to the AOF list](README.en.md)
 
-As of 29 December 2026. This guide is for small and mid-sized teams defending a network over the holidays and in January. The recommendations come from agencies and researchers, and each one links to its source. The selection and order are mine.
+As of 1 January 2027. This guide is for small and mid-sized teams defending a network over the holidays and in January. The recommendations come from agencies and researchers, and each one links to its source. The selection and order are mine. The GeoIP blocking advice and the [What's next](#whats-next-my-view-of-2027) part are my own opinion.
 
 > [!CAUTION]
 > Do you suspect an attack is under way? Go straight to [scenario 2](#scenario-2-you-suspect-you-are-under-attack).
 
 ![A plan in three steps: today, this week and in January](assets/plan-en.svg)
 
-**Contents:** [Today](#today) | [This week](#this-week) | [In January](#in-january) | [AOF list](#the-aof-list-where-it-all-started) | [Two scenarios](#two-scenarios-when-to-log-and-when-to-block-right-away) | [Where to report](#where-to-report) | [Sources](#sources)
+**Contents:** [Overview by country](#overview-by-continent-and-country) | [Today](#today) | [This week](#this-week) | [In January](#in-january) | [What's next](#whats-next-my-view-of-2027) | [AOF list](#the-aof-list-where-it-all-started) | [Two scenarios](#two-scenarios-when-to-log-and-when-to-block-right-away) | [Where to report](#where-to-report) | [Sources](#sources)
 
 ## What is happening
 
@@ -21,14 +21,73 @@ That leaves less time to patch. Microsoft released the NemesIIS fix on 8 Decembe
 
 ![NemesIIS timeline: patch on 8 December, first exploit attempt the next morning, then web shells on 81 servers in under 13 hours](assets/brzina-en.svg)
 
-Attacks have been confirmed in Croatia too. In 2026 its NCSC-HR confirmed a series of AI agent attacks on targets in the public and financial sectors and ICT services ([Bug.hr][bughr]).
+Attacks have been confirmed in Croatia too. In 2026 its NCSC-HR confirmed a series of AI agent attacks on targets in the public and financial sectors and ICT services ([Bug.hr][bughr]). On 18 December ENISA, the EU CSIRTs Network and Europol said in a joint statement that these tools have already been used in the EU and that several member states are responding to such incidents ([CSA summary][csa]).
+
+## Overview by continent and country
+
+As of 1 January 2027. The figures on targets and on addresses come from different data, so they should not be compared directly.
+
+![Published attacks by continent: Europe 122, Asia 107, North America 101, South America 17, Oceania 12, Africa 6. The United States has the most addresses seen in an attack, 117, followed by Hong Kong with 72](assets/pregled-en.svg)
+
+### Where the targets are
+
+From July to 31 December 2026, [stopartex.com][stopartex] listed 483 attacks linked to ARTEX and other AI tools. A country is given for 350 of them.
+
+| Continent | Published attacks | Of these ARTEX, confirmed or suspected | Published in December | Most affected |
+|---|---:|---:|---:|---|
+| Europe | 122 | 27 | 80 | Germany 17, Switzerland 15, France 13 |
+| Asia | 107 | 28 | 56 | South Korea 33, Taiwan 17, India 14 |
+| North America | 101 | 32 | 65 | United States 89, Canada 12 |
+| South America | 17 | 5 | 6 | Brazil 13, Argentina 2, Colombia 2 |
+| Oceania | 12 | 1 | 6 | Australia 10, New Zealand 3 |
+| Africa | 6 | 2 | 6 | Nigeria 2, South Africa 2 |
+
+One attack can hit several countries, so the total is higher than 350. Technology companies are the most common target in Europe, and the financial sector in Asia. From the Western Balkans and its neighbours, Croatia is listed with two attacks and Slovenia with one. A country missing from the list may still have been attacked.
+
+Two examples: Portugal's cybersecurity centre (CNCS) counted 40 incidents involving ARTEX up to the first week of December ([SAPO Tek][sapo]). In Taiwan at least 60 government websites were attacked within 48 hours of the NemesIIS vulnerability being disclosed ([Liberty Times][ltn]).
+
+The list has only attacks that were made public, so countries that publish more are probably overrepresented. Some attacks were blocked, and in some the use of AI tools is only suspected.
+
+### Top 10 countries attacks come from
+
+The order is based on the 502 addresses on the list that were seen in an attack. These ten countries account for 72% of them.
+
+| | Country | Addresses seen in an attack | Addresses on the whole list |
+|---:|---|---:|---:|
+| 1 | United States | 117 | 4,712 |
+| 2 | Hong Kong | 72 | 2,989 |
+| 3 | Netherlands | 27 | 733 |
+| 4 | Czechia | 27 | 40 |
+| 5 | Singapore | 24 | 1,136 |
+| 6 | Brazil | 23 | 187 |
+| 7 | Germany | 21 | 1,091 |
+| 8 | Taiwan | 19 | 91 |
+| 9 | Japan | 17 | 958 |
+| 10 | Canada | 14 | 244 |
+
+> [!NOTE]
+> The table shows where the server is, not who the attacker is. Attackers rent servers and use proxies in other countries, so this is not proof that an attack comes from that state or its citizens.
+
+The number of addresses is not the number of attacks. All 27 Czech addresses, for example, are from a single FBI list. Locations are from the [DB-IP](https://db-ip.com) database (IP Geolocation by DB-IP, June 2026) and are approximate. For Hong Kong it gives 2,989 addresses on the whole list, while network registry data gives 2,047. The differences at the bottom of the table are small, so the order may change with the next report.
+
+### If you are planning GeoIP blocking
+
+Take these figures into account too:
+
+- **Blocking a few countries covers only some of the addresses.** China and Hong Kong together have 85 of the 502 addresses seen in an attack, about 17%. The United States has the most, 117, and most companies would find it hard to block because of cloud services and updates.
+- **An attacker can change country.** All it takes is another server or a proxy, so use GeoIP together with the [AOF list](README.en.md), patches and MFA.
+- **Allowing is easier than blocking.** For VPNs, admin panels and portals used only by your own people, allow the countries they really sign in from and block the rest.
+- **Log first.** Check that the block would not catch customers, suppliers, travelling staff, cloud services and updates.
+- **GeoIP databases make mistakes.** Update them regularly and keep a quick way to add an exception.
+
+These are my recommendations based on the figures above. Limiting access by country is also in the [first step](#today).
 
 ## Today
 
 1. **Take offline whatever you do not need over the holidays.** Admin panels for firewalls, VPNs, hypervisors, backup and cloud must not be publicly reachable. Limit access by country or IP address for systems that must stay reachable. ([CERT-EU][certeu], [FBI][fbi], [Australia][au], [Switzerland][ch-praznici])
 2. **Patch systems that are reachable from the internet.** CERT-EU asks for this ideally within one day of a fix being released. The Swiss NCSC says critical vulnerabilities should be fixed immediately, or within 24 hours at the latest. If you cannot patch, restrict access or take the system offline. ([CERT-EU][certeu], [Switzerland][ch])
 3. **Check IIS and Exchange first**, if you run them. The steps are [below](#check-these-two-systems-first).
-4. **Decide who is on call and what they may do alone.** They should have authority in advance to install an urgent patch, isolate or shut down a system, revoke credentials and call for help. ([CERT-EU][certeu])
+4. **Decide who is on call and what they may do alone.** They should have authority in advance to install an urgent patch, isolate or shut down a system, revoke credentials and call for help. CISA asks for such actions to be approved and tested in advance. ([CERT-EU][certeu], [CISA][cisa])
 5. **Remove default passwords and dormant accounts.** ([CERT-EU][certeu])
 6. **Check that logs are really being collected:** sign-ins, admin actions, web servers and firewall. Microsoft warns that an empty hunting result means little if the logs are not collected. ([Microsoft][ms])
 7. **Load the [AOF list](README.en.md) and only log matches at first.** If you suspect an attack is already under way, block right away, following [scenario 2](#scenario-2-you-suspect-you-are-under-attack). It is one of the quickest steps here, and the ways to import it are [below](#the-aof-list-where-it-all-started). Use it together with the other steps: Wiz and the UK NCSC warn that attackers rotate addresses through proxies, so blocking by IP alone has a limited effect. ([Wiz][wiz], [NCSC UK][uk])
@@ -44,11 +103,19 @@ Attacks have been confirmed in Croatia too. In 2026 its NCSC-HR confirmed a seri
 5. Look for unknown ASPX files and unusual processes started by `w3wp.exe`.
 6. Check for traces of the worm that spreads through this vulnerability: the file `iis.exe`, scheduled tasks `WinDefUpd` and `WinDefUpdBoot`, Defender exclusions you did not add, and internet scanning from the server. The patch does not remove a worm that is already there. ([Microsoft][ms-iis])
 
+[Sophos][sophosioc], [Bitdefender][bitioc] and [Huntress][huntioc] have published addresses and files from NemesIIS attacks. They are not part of the AOF list, because no link to AI tools is stated for them, so search for them separately.
+
 For Windows Server 2012 and 2012 R2, Qualys says they are affected and that no fix is listed. ([Qualys][qualys], [Unit 42][unit42], [Infrawatch][infrawatch])
 
 **Exchange Server (CVE-2026-145693).** The attack uses a specially crafted email that a user opens in Outlook on the web. Microsoft's post, last changed on 10 December, says a permanent fix is not out yet. On Exchange SE, check that the Emergency Mitigation Service has applied the temporary protection. On servers without internet access, run the EOMT script. Exchange 2016 and 2019 are out of support and Microsoft describes them as permanently vulnerable. Exchange Online is not affected. ([Microsoft][exchange])
 
-Check the rest against CISA's catalog of exploited vulnerabilities. From 1 to 29 December it gained 64 entries, including Cisco ASA and FTD, Fortinet, F5 BIG-IP, VMware vCenter, Veeam, Drupal and Mitel MiCollab. ([CISA KEV][kev])
+**Added to the CISA catalog on 30 and 31 December.** If you run any of these systems, check them now:
+
+- **VMware vCenter (CVE-2026-149566).** Broadcom lists 8.0 U3n, 9.0.2.0400 and 9.1.2.0100 as the fixed versions. There is no workaround. ([Broadcom][vcenter])
+- **Trellix HX (CVE-2026-13403, CVE-2026-107101 and CVE-2026-107105).** Trellix has released packages and hotfixes by version. ([Trellix][trellix])
+- **HaloPSA (CVE-2026-160777).** CISA says an attacker can gain administrator access without signing in. ([CISA KEV][kev])
+
+Check the rest against CISA's catalog of exploited vulnerabilities. In December it gained 73 entries, including Cisco ASA and FTD, Fortinet, F5 BIG-IP, VMware vCenter, Veeam, Drupal and Mitel MiCollab. ([CISA KEV][kev])
 
 ## This week
 
@@ -74,11 +141,115 @@ Check the rest against CISA's catalog of exploited vulnerabilities. From 1 to 29
 8. **Fix low-severity findings too**, because these tools chain them into a serious attack. ([CERT-EU][certeu-artex])
 9. **Agree terms with suppliers:** fast patching, MFA and incident notification. ([CERT-EU][certeu])
 
+## What's next: my view of 2027
+
+Up to this point the guide is about what to do now. This part is my own opinion on AI safety and on how organizations should adapt their strategy. Sources for the facts are at the [end of the guide](#sources).
+
+### Who guarantees that AI is safe?
+
+We all know that AI models have guardrails meant to keep them to safe actions. It is good that they exist, because they make abuse harder. The attacks of 2026 still show that we cannot rely on them.
+
+ARTEX was released in July 2026 as a tool for authorized penetration testing. Its author withdrew it in October after reports of abuse, but copies stayed in circulation. Technically, a test and an attack are very similar work. What separates them is the consent of the system's owner, and ARTEX does not check for it. Its instructions tell the AI agents in advance that they are working on an authorized test.
+
+Attackers did not need an uncensored model for this. The most common models on their servers are publicly available ones that rarely or never refuse a task when it is presented as a penetration test. Anyone who wants to can also plug in a model with its guardrails removed.
+
+So this is what I think:
+
+> **Guardrails are chosen by whoever controls the AI. When that is the attacker, we must not count on them.**
+
+### What about drone swarms?
+
+What guarantees that we will not be attacked tomorrow by a drone swarm run by an AI without guardrails? Nothing does, and parts of that scenario already exist.
+
+Examples have already been published of a drone swarm used in combat and of a drone that, according to reports, chose its own target. The technology in those drones is different from the one in ARTEX. The question is the same: who sets the limit, and who answers when the AI crosses it?
+
+International humanitarian law applies to such weapons too, but there is no dedicated binding treaty on autonomous weapons. In November, states agreed to work on rules for two more years, without deciding whether those rules will be binding. The EU AI Act does not apply to systems used exclusively for military, defence or national security purposes. Even a full ban would not be a guarantee, because an attacker does not have to obey the law.
+
+An organization has little influence over any of that. It can decide what will stop an AI that refuses nothing.
+
+### How to adapt the strategy
+
+The attacker's AI will not refuse anything and will not get tired. So I would reduce the strategy for 2027 to three steps that help no matter which AI is attacking. The deadlines and the division of work below are my suggestion, so adapt them to your organization.
+
+![Strategy for 2027 in three steps: reduce what AI can find, respond without waiting, and expect someone to get in](assets/dalje-en.svg)
+
+An attack usually has four phases, and each step interrupts at least one of them. If the first step fails, the other two remain.
+
+![Four phases of an attack and where you stop it. Searches: turn off what does not belong on the internet, step 1. Gets in: patching and MFA, step 1. Spreads: automatic isolation and separate networks, steps 2 and 3. Does damage: cut the session and use a separate backup, steps 2 and 3](assets/napad-en.svg)
+
+#### Step 1: Reduce what AI can find
+
+An AI searches everything that is publicly reachable, so every forgotten system is an opportunity for it. Ask the same question about every system:
+
+![Does this system have to be on the internet? If nobody needs it, turn it off. If only our people need it, put it behind a VPN. If everyone needs it, keep it and guard it. A system without an owner gets a 7-day deadline and is then turned off](assets/korak1-en.svg)
+
+1. List everything visible from the internet: domains, IP addresses, portals, APIs and cloud services. Scan your own addresses from outside and compare the result with the list.
+2. For each system, write down its owner and the reason it is public.
+3. Decide using the picture above. Admin panels, remote access and old portals go first.
+4. Set a patch deadline for what stays: 24 hours for critical vulnerabilities and those already used in attacks, 14 days for the rest. If you cannot meet the deadline, take the system off the internet until it is patched.
+5. Repeat the scan every week, because new services also appear unannounced.
+
+| | |
+|---|---|
+| **Who leads** | The person responsible for the network or infrastructure, with the system owners |
+| **Done when** | An outside scan finds nothing that is not on the list |
+| **Common mistake** | The panel goes behind a VPN, but the VPN is left without patches and MFA. The VPN is publicly reachable too. |
+
+#### Step 2: Respond without waiting
+
+An AI can advance within minutes, and in that time a person often does not even get to read the alert. So the first response is approved in advance and runs automatically. A person then checks it and restores access if the alarm was false.
+
+![Four signals and the automatic response. Account: many failed sign-ins and then a successful one, the account is locked. Server: a web server starts a shell or gets a new script file, it is cut off from the network. Key: used from an unknown network, it is revoked. Data: an account downloads far more than usual, the session is cut](assets/korak2-en.svg)
+
+1. Check that the logs for these four signals really arrive. Without them the automation has nothing to respond to.
+2. Run alerts only for two weeks. Write down every false alarm and adjust the threshold.
+3. Turn on one response at a time, starting with accounts, because a lock is the easiest to undo.
+4. Write down the exceptions. A system whose shutdown could endanger people or stop core work is not cut off automatically. The alarm goes straight to the person on duty.
+5. Keep a backup administrator account that the automation cannot lock. Store it separately and set an alarm on every sign-in with it.
+6. Practice restoring. The person on duty should know how to unlock a wrongly locked account within minutes.
+
+| | |
+|---|---|
+| **Who leads** | The person responsible for security monitoring. System owners sign off on responses and exceptions. |
+| **Done when** | A test account locks itself, at night and on weekends too |
+| **Common mistake** | Everything is turned on at once. After the first big false alarm, someone switches off all of the automation. |
+
+#### Step 3: Expect someone to get in
+
+The goal is that an attacker who captures one server stays on it. So between parts of the network there are only the links that are needed, and everything else is closed.
+
+![Separate networks. From the internet, public servers are reachable only on the needed ports. Public servers have one specific link to critical systems and must not open a connection to staff computers. Critical systems can write a backup but cannot delete it. Administrators use a separate computer and account](assets/korak3-en.svg)
+
+1. Pick at most ten systems the organization cannot work without. Start with those.
+2. Put public servers in a separate part of the network. Leave only the link they need to critical systems, and limit their internet access to the addresses they need.
+3. Use a separate account and a separate computer for administration, one where nobody reads email.
+4. Keep one backup offline. A production account must not have the right to delete backups.
+5. Every three months, restore one critical system from backup and measure how long it takes. Compare that with how long the organization can manage without it.
+6. Write down how you work for one day without power, internet or the building. That plan applies to a cyber attack, an outage and a physical attack, such as one by drone.
+
+| | |
+|---|---|
+| **Who leads** | The person responsible for infrastructure, with the owners of critical systems |
+| **Done when** | A tester you give access to a public server cannot reach an administrator account or a backup |
+| **Common mistake** | There is a backup, but nobody has tried to restore it, or it is reachable with the same account as production. |
+
+#### The first 90 days
+
+If you suspect an attack is already under way, go to [scenario 2](#scenario-2-you-suspect-you-are-under-attack) first. The urgent measures under [Today](#today) do not wait for this plan.
+
+![Plan for the first 90 days. Days 1 to 30: list, owners, turning off what is not needed and hiding admin panels. Days 31 to 60: four signals, two weeks of alerts, then automatic isolation and practice in restoring access. Days 61 to 90: separating public servers, an offline backup, restoring one system and a test attack from inside](assets/plan90-en.svg)
+
+A small team does not have to do everything at once. If you have time for only three things, do these: take admin panels off the internet, turn on automatic account locking, and restore one system from backup.
+
+To start 2027, ask yourselves one question:
+
+> If an AI that refuses nothing attacks us tomorrow, what will stop it?
+
 ## The AOF list: where it all started
 
-This guide grew out of the [AOF list](README.en.md), a free list of **17,895 IP addresses** linked to offensive AI tools. It is one file, needs no registration, and loads into the firewall you already have.
+This guide grew out of the [AOF list](README.en.md), a free list of **18,560 IP addresses** linked to offensive AI tools. It is one file, needs no registration, and loads into the firewall you already have.
 
-**What is in it.** The list combines several sources, among them the FBI, ONYPHE through offensive.agency, and Defensive Networks. Most addresses are servers with an exposed ARTEX, CyberStrikeAI, PentAGI or similar tool. For 499 addresses there is public information that they were seen in an attack. Honeypots, recognized CDN addresses and victim servers are left out.
+**What is in it.** The list combines several sources, among them the FBI, ONYPHE through offensive.agency, and Defensive Networks. Most addresses are servers with an exposed ARTEX, CyberStrikeAI, PentAGI or similar tool. For 502 addresses there is public information that they were seen in an attack. Honeypots, recognized CDN addresses and victim servers are left out.
 
 **What it is for and how it helps:**
 
@@ -109,7 +280,7 @@ None of these? Check a web server log on Linux:
 grep -wFf lista/aof-lista-cista.txt access.log
 ```
 
-After importing, check that the device shows about 17,895 addresses. Some devices limit the number of addresses. This file has only addresses, without lines marked `#`, because not every device skips them. The same list with the date, expiry and sources at the top is [`aof-lista.txt`](lista/aof-lista.txt). When to log first and when to block right away is covered in the [scenarios](#two-scenarios-when-to-log-and-when-to-block-right-away). An address on the list is not proof of an attack, and the list is valid until 10 January 2027.
+After importing, check that the device shows about 18,560 addresses. Some devices limit the number of addresses. This file has only addresses, without lines marked `#`, because not every device skips them. The same list with the date, expiry and sources at the top is [`aof-lista.txt`](lista/aof-lista.txt). When to log first and when to block right away is covered in the [scenarios](#two-scenarios-when-to-log-and-when-to-block-right-away). An address on the list is not proof of an attack, and the list is valid until 11 January 2027.
 
 <details>
 <summary><b>Import examples for Palo Alto, pfSense and OPNsense</b></summary>
@@ -226,7 +397,12 @@ Elsewhere, contact your national CERT. If your organization is legally required 
 | [EU CSIRTs Network: member warnings on AI attacks][cnw], further reading | 16 Dec 2026 |
 | [Australia, cyber.gov.au: experiences with AI tools][au] | not stated |
 | [Canadian Centre for Cyber Security][ca] | modified 21 Nov 2026 |
-| [CISA KEV catalog][kev] | version of 29 Dec 2026 |
+| [CISA KEV catalog][kev] | version of 31 Dec 2026 |
+| [CISA: defending against AOF tools][cisa] | 1 Dec 2026 |
+| [Broadcom on vCenter][vcenter] | not stated |
+| [Trellix on HX appliances][trellix] | 14 Dec 2026, updated 16 Dec |
+| [stopartex.com: list of attacks][stopartex] | 31 Dec 2026 |
+| [CSA on the joint statement by ENISA, the CSIRTs Network and Europol][csa] | statement of 18 Dec 2026 |
 | [Microsoft on ARTEX][ms] | 25 Nov 2026, modified 15 Dec |
 | [Microsoft on Exchange][exchange] | modified 10 Dec 2026 |
 | [Google and Mandiant][google] | 30 Oct 2026 |
@@ -238,6 +414,9 @@ Elsewhere, contact your national CERT. If your organization is legally required 
 | [Microsoft on NemesIIS and the worm][ms-iis] | 11 Dec 2026, updated 15 Dec |
 | [Singapore, CSA and police: warning about AI attacks][sg], for further reading | 27 Dec 2026 |
 | [Help Net Security on Cairn][helpnet] | 12 Nov 2026 |
+| [Elastic on ARTEX: permissions and limits][elastic] | 13 Nov 2026 |
+| [Diplo on the autonomous weapons talks][ccw] | November 2026 |
+| [EU AI Act, Article 2][aiact] | not stated |
 
 The recommendations are paraphrased and shortened. Open the source for the exact text. The organizations named here have not approved or endorsed this guide.
 
@@ -257,6 +436,9 @@ The recommendations are paraphrased and shortened. Open the source for the exact
 
 The text of the guide is under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), like the list. This does not apply to other people's content behind the links. The terms and sources of the list are [in the README](README.en.md#license).
 
+[elastic]: https://www.elastic.co/jp/security-labs/threat-command/agentic-offensive-frameworks-detection-artex
+[ccw]: https://www.diplomacy.edu/updates/ccw-review-conference-autonomous-weapons-mandate/
+[aiact]: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2
 [fbi]: https://www.ic3.gov/PSA/2026/PSA261205
 [fbi-artex]: https://www.ic3.gov/CSA/2026/261113.pdf
 [certeu]: https://cert.europa.eu/blog/close-the-doors-before-the-break
@@ -276,6 +458,16 @@ The text of the guide is under [CC BY-NC 4.0](https://creativecommons.org/licens
 [sg]: https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/
 [exchange]: https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588
 [kev]: https://github.com/cisagov/kev-data
+[vcenter]: https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937
+[trellix]: https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/
+[cisa]: https://content.govdelivery.com/accounts/USDHSCISA/bulletins/434989d
+[csa]: https://labs.cloudsecurityalliance.org/research/csa-research-note-enisa-csirts-europol-joint-statement-20261/
+[stopartex]: https://stopartex.com/attacks
+[sapo]: https://tek.sapo.pt/noticias/computadores/artigos/portugal-ja-registou-40-incidentes-de-seguranca-ligados-a-ferramenta-de-ataques-autonomos-com-ia/
+[ltn]: https://ai.ltn.com.tw/article/breakingnews/5671744
+[sophosioc]: https://github.com/sophoslabs/IoCs/blob/master/NemesIIS_IOCs_Dec2026.csv
+[bitioc]: https://github.com/bitdefender/malware-ioc/blob/master/2026_12-nemesiis-iocs.csv
+[huntioc]: https://github.com/huntresslabs/threat-intel/blob/main/2026/2026-12/20261210_IoC_NemesIIS.csv
 [helpnet]: https://www.helpnetsecurity.com/2026/11/12/cairn-autonomous-ai-cyberattacks/
 [ch-praznici]: https://www.bacs.admin.ch/en/26-bedrohung-festtage-en
 [bughr]: https://www.bug.hr/sigurnost/ai-agenti-napadaju-kriticne-ciljeve-u-hrvatskoj-ncsc-hr-preporucuje-zurne-mjere-65281
